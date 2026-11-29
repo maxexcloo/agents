@@ -13,9 +13,9 @@ changing it would only churn.
 
 ## Repository
 
-- Inventory with `git ls-files --cached --exclude-standard --others`, including
-  manifests, CI, generated inputs and documented operations. For repositories
-  without tooling, check content and links and stop.
+- Inventory with `git ls-files`, including manifests, CI, generated inputs and
+  documented operations. Inspect specific untracked paths only when relevant and
+  in scope. For repositories without tooling, check content and links and stop.
 - Keep a tool when its use is uncertain. Check the current tree before
   dismissing an alert about a deleted manifest as stale.
 - Trace names, endpoints and settings from their owner to their consumers and
@@ -34,9 +34,10 @@ changing it would only churn.
 
 - Cover descriptions and topics, merge and branch policy, security controls and
   hosting within the requested scope.
-- Read each repository's detail endpoint, with pagination; skip archives and
-  forks unless asked. Null fields, plan limits and missing permissions are
-  evidence gaps, not disabled features.
+- When discovering repositories, paginate the listing. Skip archives and forks
+  unless asked, and read each in-scope repository's detail endpoint. Null
+  fields, plan limits and missing permissions are evidence gaps, not disabled
+  features.
 - Check consumers, such as integration manifests, before disabling Issues,
   Discussions, Pages, Projects or Wiki.
 - Treat visibility, access and hosting changes as explicit decisions. Reread
