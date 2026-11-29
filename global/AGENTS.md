@@ -99,9 +99,9 @@
 - Finish by returning the checkout to `main`, removing the task's merged
   branches and worktrees and pruning stale remote-tracking references; a task
   is not done while they remain. Before starting in a repository, also remove
-  leftover branches and worktrees whose work is already on `main`, counting a
-  squash-merged branch whose upstream is gone as merged, and remove
-  Orca-managed worktrees with `orca worktree rm`. Check for active sessions and
+  leftover branches and worktrees once ancestry or a confirmed squash merge
+  into `main` shows their current branch tips are covered. Remove Orca-managed
+  worktrees with `orca worktree rm`. Check for active sessions and
   uncommitted work first, reconcile the task's own stashes and scratch files,
   and never discard unrelated or unmerged work without authorisation.
 - When asked for status mid-task, list what is done, what remains, blockers and
