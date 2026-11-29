@@ -53,10 +53,10 @@ check deprecations in its release notes before adopting or removing a pattern.
 
 ## Pins & Checks
 
-- Keep the minimum Home Assistant version in `hacs.json` and the README's
-  `Requires Home Assistant` line, the `pytest-homeassistant-custom-component` pin
-  in test requirements, the Python version used by tests and `manifest.json`
-  requirements consistent; update them together.
+- Set the minimum Home Assistant version in `hacs.json` and link to it from
+  the README if needed. Keep the `pytest-homeassistant-custom-component` pin,
+  the Python version used by tests and `manifest.json` requirements compatible
+  with that minimum.
 - Run `mise run check`. CI also runs HACS and Hassfest validation; required CI
   must pass for the release revision.
 
@@ -64,6 +64,7 @@ check deprecations in its release notes before adopting or removing a pattern.
 
 1. Bump `version` in `manifest.json` in a release commit.
 2. Tag the commit `v<version>` and push the tag.
-3. Create the GitHub release with `gh release create v<version>`, stating the
-   minimum Home Assistant version, user-visible changes and the verification
-   performed, including any live behaviour that was not exercised.
+3. Create the GitHub release with `gh release create v<version>`. State
+   user-visible changes, any change to the minimum Home Assistant version and
+   the verification performed, including any live behaviour that was not
+   exercised.
