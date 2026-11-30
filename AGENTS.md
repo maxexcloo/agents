@@ -7,5 +7,4 @@
   only when the same mistake recurs, written as the general principle, and
   remove or merge an older rule when adding one. Rules that only matter in some
   repositories belong there or in a skill.
-- Validate with `claude plugin validate .`; its warning about a missing
-  `/plugin install` line is expected.
+- Validate with `claude plugin validate .`.
