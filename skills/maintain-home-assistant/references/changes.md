@@ -6,7 +6,7 @@
    have no hash: save the inverse and edit narrowly.
 2. Note the exact behaviour changing and the affected workflow's trigger,
    conditions, helper state and expected actions, for a before and after
-   comparison. Cleanup preserves behaviour unless a change is requested.
+   comparison.
 3. Search references and check relevant state, trace and log evidence.
 
 ## Deletions
@@ -45,8 +45,6 @@ Running actions manually does not show a trigger fires.
 
 After deletes or renames, confirm consumers still load, removed objects are
 gone and no new Repairs or exposure changes appeared.
-
-If a regression appears, restore or fix it before claiming success.
 
 ## Tools
 
