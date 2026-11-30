@@ -92,18 +92,14 @@
 - For ordinary changes, review the diff, run focused checks and merge to `main`
   without waiting for the full suite or remote CI. Use a PR where the project
   requires one; enable auto-merge when required checks block an immediate merge,
-  without bypassing them. An owner's direct push to a protected `main` lands by
-  bypassing its checks, so use a PR there. Keep image publication gated on its
-  required checks. Pause for review before merging a large or complex change.
+  without bypassing them. Keep image publication gated on its required checks.
+  Pause for review before merging a large or complex change.
 - Commit as the user, without AI co-author or attribution trailers.
-- Finish by returning the checkout to `main`, removing the task's merged
-  branches and worktrees and pruning stale remote-tracking references; a task
-  is not done while they remain. Before starting in a repository, also remove
-  leftover branches and worktrees once ancestry or a confirmed squash merge
-  into `main` shows their current branch tips are covered. Remove Orca-managed
-  worktrees with `orca worktree rm`. Check for active sessions and
-  uncommitted work first, reconcile the task's own stashes and scratch files,
-  and never discard unrelated or unmerged work without authorisation.
+- Return the checkout to `main` after delivery. Remove only the task's branches
+  and worktrees whose current tips are covered by ancestry or a confirmed squash
+  merge into `main`. Check for active sessions and uncommitted work first, and
+  reconcile the task's own stashes and scratch files. Remove Orca-managed
+  worktrees with `orca worktree rm`.
 - When asked for status mid-task, list what is done, what remains, blockers and
   a rough ETA.
 - Keep the final report short: status, material changes, verification, blockers
