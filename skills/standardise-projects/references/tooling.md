@@ -63,11 +63,12 @@
 
 ## Renovate
 
-- `dotfiles/README.md` (Dependency Updates) owns the shared presets and the pin
-  comment format.
+- `dotfiles/renovate/default.json5` owns the shared presets and the pin comment
+  format.
 - Pin fetched source without a suitable release to an immutable revision,
   without checksums.
-- Rely on native and shared managers and add no local regex managers. Group
+- Rely on native and shared managers. Add a local regex manager only for a
+  value they cannot update with its version, such as a required checksum. Group
   pins that must change together and keep compatibility holds and release-age
   policies.
 - Use the hosted Renovate app and shared presets. Add no local Renovate or Mise
