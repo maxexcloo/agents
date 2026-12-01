@@ -82,6 +82,5 @@
   for concrete value such as fixtures or integration tests.
 - Trace a vulnerable transitive dependency to the tool that needs it; remove an
   unnecessary tool rather than maintaining its tree.
-- When removing a tool, remove its whole footprint: declarations, lockfiles,
-  configuration, CI setup and documented commands. Check the resolved graph
-  afterwards.
+- A tool's footprint includes its declarations, lockfiles and CI setup; check
+  the resolved graph after removing one.

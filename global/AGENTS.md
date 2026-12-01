@@ -22,7 +22,9 @@
   an answer: verify the changed piece, park that thread, carry on with the rest
   and report what is still pending.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
-  change producers and consumers together and remove the old path.
+  change producers and consumers together and remove the old path. When
+  removing anything, remove its whole footprint (configuration, consumers,
+  outputs, tests and documentation) and keep shared resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
 - Track work in one `todo.md` at the root of the project's main checkout, the

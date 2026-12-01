@@ -86,6 +86,5 @@ Grade findings with the skill's severity scale.
 - **Duplicates:** compare provider, capabilities and consumers before
   disabling a duplicate; similar entities may offer different capabilities, and
   disabling an entity does not change the physical device.
-- **Orphans and removals:** an object with no entity is a deletion candidate,
-  not safe to delete. After an authorised removal, remove verified leftovers and
-  keep shared resources still in use.
+- **Orphans:** an object with no entity is a deletion candidate, not safe to
+  delete.
