@@ -26,8 +26,6 @@ the standards is `standardise-projects`. Skip steps whose tooling is absent.
   could hide missing dependencies.
 - When checks use shared configuration or Actions, verify against the revision
   CI uses, not only the local copy.
-- When a fix retires a feature, remove its configuration, consumers, outputs,
-  tests and documentation.
 - Align with an upstream only when the project's `AGENTS.md` says it tracks one.
   Keep portable fixes separate from local configuration so each can go upstream,
   and afterwards check for accidental upstream reverts and lost local
