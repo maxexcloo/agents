@@ -24,11 +24,12 @@
   outputs, tests and documentation) and keep shared resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
-- Use only `todo.md` at the root of the main checkout (first in `git worktree list`,
-  ignored by Git). Read it before starting. Add each open item as it arrives on one
-  short line with owner and state, in priority order with `##` sections as
-  needed. Remove done or stale items and delete the file once empty. Keep
-  evidence, measurements and history in reports, PRs or Git.
+- Keep `todo.md` only at the root of the main checkout (first in
+  `git worktree list`, ignored by Git). Never create it in a worktree. Read it
+  before starting. Add each open item as it arrives on one short line with
+  owner and state, in priority order with `##` sections as needed. Remove done
+  or stale items and delete the file once empty. Keep evidence, measurements
+  and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Where agents share a place, keep one owner per change, commit from
   your own worktree, coordinate edits to shared files and do not run heavy tests
@@ -78,7 +79,7 @@
 - Verify once after the last edit and hand off the tested commit. Review diff
   and status, run `git diff --check` and use project checks (long suites run
   asynchronously). Check prose formatting, links and instruction consistency.
-  Use CI results for the exact tree and rerun only for an identified gap or failure.
+  Use CI results for the exact tree. Rerun only for a known gap or failure.
 - State what was checked statically, locally, in CI and live, and any path that
   was not exercised.
 
