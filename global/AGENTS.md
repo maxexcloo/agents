@@ -12,28 +12,23 @@
 - An audit or review produces findings; loading a skill authorises nothing.
   Change files, commit, push, merge, deploy or change live infrastructure only
   within existing authorisation and project review requirements.
-- Keep going until authorised work is complete and verified. Ask only for
-  missing intent or authorisation that materially affects the work, grouping
-  questions by topic to fit on one screen with numbered options. The user is
-  often away: record each open question in `todo.md`, take the safest
-  reversible default where one exists and keep the rest moving. Stop only when
-  nothing else can proceed.
-- Never end a turn just to wait on an agent, CI, a deploy, a reconciliation or
-  an answer: verify the changed piece, park that thread, carry on with the rest
-  and report what is still pending.
+- Finish and verify authorised work. Ask only for missing intent or authority
+  that materially affects it. Group questions by topic on one screen with
+  numbered options, record them in `todo.md` and take safe reversible defaults.
+- Give long-running goals a finite deliverable. Continue independent work, then
+  park at the relevant wake or decision boundary. Use agent notifications or
+  one bounded CI watch. Avoid wrapping a managed wait in another polling loop.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
   change producers and consumers together and remove the old path. When
   removing anything, remove its whole footprint (configuration, consumers,
   outputs, tests and documentation) and keep shared resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
-- Track work in one `todo.md` at the root of the project's main checkout, the
-  first path from `git worktree list`; Git ignores it globally, so never create
-  one in a worktree, and use no other planning files. Read it before starting
-  and add each request as it arrives, one line per item in priority order with a
-  `##` section per stream when needed, noting owner and state while working.
-  Delete items once done or stale, giving outcomes in the report, and delete the
-  file once empty.
+- Use only `todo.md` at the root of the main checkout (first in `git worktree list`,
+  ignored by Git). Read it before starting. Add each open item as it arrives on one
+  short line with owner and state, in priority order with `##` sections as
+  needed. Remove done or stale items and delete the file once empty. Keep
+  evidence, measurements and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Where agents share a place, keep one owner per change, commit from
   your own worktree, coordinate edits to shared files and do not run heavy tests
@@ -80,30 +75,32 @@
   not make something unused.
 - When tools or views disagree, report the discrepancy instead of acting further
   to make them agree.
-- Run `git diff --check` and review the diff and status after repository edits.
-  Use the project's checks, such as `mise run check`; run long suites
-  asynchronously. For prose, check formatting, links and instruction
-  consistency.
-- Run one final review after the last change; repeat checks only for new
-  changes, failures or unresolved evidence.
+- Verify once after the last edit and hand off the tested commit. Review diff
+  and status, run `git diff --check` and use project checks (long suites run
+  asynchronously). Check prose formatting, links and instruction consistency.
+  Use CI results for the exact tree and rerun only for an identified gap or failure.
 - State what was checked statically, locally, in CI and live, and any path that
   was not exercised.
 
 ## Delivery
 
-- For ordinary changes, review the diff, run focused checks and merge to `main`
-  without waiting for the full suite or remote CI. Use a PR where the project
-  requires one; enable auto-merge when required checks block an immediate merge,
-  without bypassing them. Keep image publication gated on its required checks.
-  Pause for review before merging a large or complex change.
+- For ordinary changes, merge to `main` after focused checks without waiting for
+  the full suite or remote CI. Use a PR where required and enable auto-merge if
+  required checks block merging. Keep image publication gated on required checks
+  and pause for review before merging a large or complex change.
+- Group related maintenance or review fixes in one reviewable PR with small
+  commits. State any authority to consolidate or close PRs in the original
+  delegation.
 - Commit as the user, without AI co-author or attribution trailers.
 - Return the checkout to `main` after delivery. Remove only the task's branches
   and worktrees whose current tips are covered by ancestry or a confirmed squash
   merge into `main`. Check for active sessions and uncommitted work first, and
   reconcile the task's own stashes and scratch files. Remove Orca-managed
   worktrees with `orca worktree rm`.
-- When asked for status mid-task, list what is done, what remains, blockers and
-  a rough ETA.
+- Use commentary only for a changed decision, a blocker or requested status.
+  Give requested status as done, remaining, blockers and rough ETA. Summarise
+  CI by required status and the first failing job. Return only the frames that
+  prove the behaviour in visual checks and keep the rest as files.
 - Keep the final report short: status, material changes, verification, blockers
   and delivery state. Report material exceptions once. Use **Done**, **Waiting**
   or **Blocked**; checks that could not run prevent an unqualified Done. End
