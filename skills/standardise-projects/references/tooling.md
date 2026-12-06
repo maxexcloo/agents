@@ -51,8 +51,8 @@
 
 ## Mise
 
-- Inherit global tasks. Beyond project-specific tools, declare only real
-  compatibility overrides, and prefer a compatible system install (`system`).
+- Inherit global tasks. Override a global tool only for real compatibility,
+  preferring a compatible system install (`system`).
 - Use Oxfmt with defaults for supported formats, configured only for a real need
   such as ignoring generated files.
 - Keep single-command `run` values inline; write several commands as a multiline
