@@ -4,7 +4,7 @@ Shared agent guidance and self-written skills.
 
 ## Contents
 
-- [global/AGENTS.md](global/AGENTS.md): personal defaults, audit, verification and delivery rules and standards.
+- [global/AGENTS.md](global/AGENTS.md): every agent's global instructions.
 - [skills/](skills/): task procedures and their supporting references.
 
 ## Licence
