@@ -18,10 +18,8 @@ changing it would only churn.
   in scope. For repositories without tooling, check content and links and stop.
 - Keep a tool when its use is uncertain. Check the current tree before
   dismissing an alert about a deleted manifest as stale.
-- Trace names, endpoints and settings from their owner to their consumers and
-  update both sides together. Patches and overrides must fail when upstream
-  assumptions stop matching; a native failure, such as `git apply`'s, is
-  enough.
+- Patches and overrides must fail when upstream assumptions stop matching; a
+  native failure, such as `git apply`'s, is enough.
 - Delete project `AGENTS.md` and README text that repeats global rules or
   another file.
 - Replace vendored third-party copies with their package; where upstream
