@@ -38,6 +38,13 @@ changing it would only churn.
   features.
 - Check consumers, such as integration manifests, before disabling Issues,
   Discussions, Pages, Projects or Wiki.
+- Keep Dependabot alerts on for own repositories, where Renovate reads them to
+  raise security PRs, and off for forks, where Renovate does not run; leave an
+  upstream `dependabot.yml` in place. Keep Dependabot security update PRs off
+  everywhere, since Renovate owns dependency PRs. Read and set them with
+  `gh api` `GET`, `PUT` or `DELETE` on
+  `repos/<owner>/<repo>/vulnerability-alerts` (`GET` returns 204 when on and
+  404 when off) and `repos/<owner>/<repo>/automated-security-fixes`.
 - Treat visibility, access and hosting changes as explicit decisions. Reread
   settings before patching; topic updates replace the whole set. Read settings
   back after changing them.
