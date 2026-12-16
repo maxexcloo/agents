@@ -12,9 +12,12 @@
 - An audit or review produces findings; loading a skill authorises nothing.
   Change files, commit, push, merge, deploy or change live infrastructure only
   within existing authorisation and project review requirements.
-- Finish and verify authorised work. Ask only for missing intent or authority
-  that materially affects it. Group questions by topic on one screen with
-  numbered options, record them in `todo.md` and take safe reversible defaults.
+- Finish and verify authorised work without pausing for approval it already
+  covers. Ask only for missing intent or authority that materially affects it,
+  early, all at once and interactively where the agent can, and keep doing
+  independent work meanwhile. Number questions and letter their options with
+  the recommendation first, record open ones in `todo.md` and take safe
+  reversible defaults.
 - Give long-running goals a finite deliverable. Continue independent work, then
   park at the relevant wake or decision boundary. Use agent notifications or
   one bounded CI watch. Avoid wrapping a managed wait in another polling loop.
