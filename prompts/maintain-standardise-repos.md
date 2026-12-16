@@ -8,4 +8,4 @@ For each repo, run standardise-projects, then maintain-projects. Look for simpli
 
 For a ~/Projects pass, report which agent took each repo and list any repos Orca could not dispatch as uncovered. Clean up other merged task leftovers.
 
-List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. For decisions, label options a., b., c., with the recommendation first. Include delivery and cleanup status where relevant.
+List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. Include delivery and cleanup status where relevant.

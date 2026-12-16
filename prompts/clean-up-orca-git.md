@@ -10,4 +10,4 @@ Remove only inactive, clean leftovers with verified merge evidence, including sq
 
 Return safe checkouts to main, pull, push verified local commits on main, prune stale refs and clear verified completed todo items. Close issues and PRs that merged work has resolved and report the rest. Report merged changes whose apply or deploy step has not run, such as chezmoi or OpenTofu. Verify the final state and report removals and anything held.
 
-List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. For decisions, label options a., b., c., with the recommendation first. Include delivery and cleanup status where relevant.
+List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. Include delivery and cleanup status where relevant.

@@ -8,4 +8,4 @@ Check each change against the project's AGENTS.md and conventions: correctness, 
 
 Summarise what changed per repo, which agent took each and what remains in todo.md.
 
-List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. For decisions, label options a., b., c., with the recommendation first. Include delivery and cleanup status where relevant.
+List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. Include delivery and cleanup status where relevant.
