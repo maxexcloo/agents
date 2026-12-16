@@ -190,6 +190,11 @@ findings.
   actions, and sentence case for prose.
 - Comment only non-obvious behaviour, locally and briefly. Never narrate code
   or record changes, history or rationale for a fix in comments.
-- In unordered peer groups, put simple values before structured ones and sort
-  alphabetically; directories before files. Preserve meaningful order, such as
-  document sections, with a comment only where it may look accidental.
+- In unordered peer groups, including menus and settings, put simple values
+  before structured ones and sort alphabetically; directories before files.
+  Preserve meaningful order, such as document sections, with a comment only
+  where it may look accidental.
+- In user interfaces, use the framework's standard components with as little
+  custom code and styling as possible and apply each fix consistently across
+  the app. Keep labels on one line, centre empty and loading states and keep
+  existing behaviour unless asked to change it.
