@@ -111,9 +111,10 @@
   CI by required status and the first failing job. Return only the frames that
   prove the behaviour in visual checks and keep the rest as files.
 - Keep the final report short: status, material changes, verification, blockers
-  and delivery state. Report material exceptions once. Use **Done**, **Waiting**
-  or **Blocked**; checks that could not run prevent an unqualified Done. End
-  with numbered next steps when real ones remain; when nothing is left, say so.
+  and delivery state, linking each PR, issue, release or page it names. Report
+  material exceptions once. Use **Done**, **Waiting** or **Blocked**; checks
+  that could not run prevent an unqualified Done. End with numbered next steps
+  when real ones remain; when nothing is left, say so.
 - For site or app work, leave a local preview running and report its URL unless
   impractical. Distinguish sample data from live behaviour.
 
