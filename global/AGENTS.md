@@ -12,9 +12,12 @@
 - An audit or review produces findings; loading a skill authorises nothing.
   Change files, commit, push, merge, deploy or change live infrastructure only
   within existing authorisation and project review requirements.
-- Finish and verify authorised work. Ask only for missing intent or authority
-  that materially affects it. Group questions by topic on one screen with
-  numbered options, record them in `todo.md` and take safe reversible defaults.
+- Finish and verify authorised work without pausing for approval it already
+  covers. Ask only for missing intent or authority that materially affects it,
+  early, all at once and interactively where the agent can, and keep doing
+  independent work meanwhile. Number questions and letter their options with
+  the recommendation first, record open ones in `todo.md` and take safe
+  reversible defaults.
 - Give long-running goals a finite deliverable. Continue independent work, then
   park at the relevant wake or decision boundary. Use agent notifications or
   one bounded CI watch. Avoid wrapping a managed wait in another polling loop.
@@ -27,13 +30,15 @@
 - Keep `todo.md` only at the root of the main checkout (first in
   `git worktree list`, ignored by Git). Never create it in a worktree. Read it
   before starting. Add each open item as it arrives on one short line with
-  owner and state, in priority order with `##` sections as needed. Remove done
-  or stale items and delete the file once empty. Keep evidence, measurements
-  and history in reports, PRs or Git.
+  owner and state, in priority order with `##` sections as needed. Remove items
+  once done, dropped or stale and delete the file once empty. Keep evidence,
+  measurements and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
-  things up. Where agents share a place, keep one owner per change, commit from
-  your own worktree, coordinate edits to shared files and do not run heavy tests
-  or builds at the same time.
+  things up. Start an agent the user asks for as a standalone Orca agent under
+  the owning project unless they want its result back, and close agents you
+  started once their work is delivered. Where agents share a place, check for
+  and coordinate with the others, keep one owner per change, commit from your
+  own worktree and do not run heavy tests or builds at the same time.
 - Use agent-browser for browser checks; never install Playwright or other
   browsers for them. Do not take control of the desktop or open the user's
   browser without asking.
@@ -106,9 +111,10 @@
   CI by required status and the first failing job. Return only the frames that
   prove the behaviour in visual checks and keep the rest as files.
 - Keep the final report short: status, material changes, verification, blockers
-  and delivery state. Report material exceptions once. Use **Done**, **Waiting**
-  or **Blocked**; checks that could not run prevent an unqualified Done. End
-  with numbered next steps when real ones remain; when nothing is left, say so.
+  and delivery state, linking each PR, issue, release or page it names. Report
+  material exceptions once. Use **Done**, **Waiting** or **Blocked**; checks
+  that could not run prevent an unqualified Done. End with numbered next steps
+  when real ones remain; when nothing is left, say so.
 - For site or app work, leave a local preview running and report its URL unless
   impractical. Distinguish sample data from live behaviour.
 
