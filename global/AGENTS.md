@@ -74,6 +74,9 @@
 - Before removing, renaming or replacing something, trace its consumers and
   verify any replacement first. Absence from one search, age or inactivity does
   not make something unused.
+- Do not run heavy builds (firmware, images, app bundles, release artefacts)
+  locally where CI builds them unless the user agrees; verify through the
+  project's workflow, such as a dispatch from a branch that does not publish.
 - When tools or views disagree, report the discrepancy instead of acting further
   to make them agree.
 - Verify once after the last edit and hand off the tested commit. Review diff
