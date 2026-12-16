@@ -94,9 +94,12 @@
 ## Delivery
 
 - For ordinary changes, merge to `main` after focused checks without waiting for
-  the full suite or remote CI. Use a PR where required and enable auto-merge if
-  required checks block merging. Keep image publication gated on required checks
-  and pause for review before merging a large or complex change.
+  the full suite or remote CI, then cut any release and run the update step the
+  project documents, such as a chezmoi apply or Home Assistant update.
+  Infrastructure changes such as OpenTofu applies still need authorisation. Use
+  a PR where required and enable auto-merge if required checks block merging.
+  Keep image publication gated on required checks and pause for review before
+  merging a large or complex change.
 - Group related maintenance or review fixes in one reviewable PR with small
   commits. State any authority to consolidate or close PRs in the original
   delegation.
