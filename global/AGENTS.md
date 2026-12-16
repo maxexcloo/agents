@@ -35,10 +35,10 @@
   measurements and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Start an agent the user asks for as a standalone Orca agent under
-  the owning project unless they want its result back, and close agents you
-  started once their work is delivered. Where agents share a place, check for
-  and coordinate with the others, keep one owner per change, commit from your
-  own worktree and do not run heavy tests or builds at the same time.
+  the owning project unless they want its result back, and close the agents
+  you supervise once their work is delivered. Where agents share a place, check
+  for and coordinate with the others, keep one owner per change, commit from
+  your own worktree and do not run heavy tests or builds at the same time.
 - Use agent-browser for browser checks; never install Playwright or other
   browsers for them. Do not take control of the desktop or open the user's
   browser without asking.
@@ -94,9 +94,12 @@
 ## Delivery
 
 - For ordinary changes, merge to `main` after focused checks without waiting for
-  the full suite or remote CI. Use a PR where required and enable auto-merge if
-  required checks block merging. Keep image publication gated on required checks
-  and pause for review before merging a large or complex change.
+  the full suite or remote CI, then cut any release and run the update step the
+  project documents, such as a chezmoi apply or Home Assistant update.
+  Infrastructure changes such as OpenTofu applies still need authorisation. Use
+  a PR where required and enable auto-merge if required checks block merging.
+  Keep image publication gated on required checks and pause for review before
+  merging a large or complex change.
 - Group related maintenance or review fixes in one reviewable PR with small
   commits. State any authority to consolidate or close PRs in the original
   delegation.
@@ -187,6 +190,11 @@ findings.
   actions, and sentence case for prose.
 - Comment only non-obvious behaviour, locally and briefly. Never narrate code
   or record changes, history or rationale for a fix in comments.
-- In unordered peer groups, put simple values before structured ones and sort
-  alphabetically; directories before files. Preserve meaningful order, such as
-  document sections, with a comment only where it may look accidental.
+- In unordered peer groups, including menus and settings, put simple values
+  before structured ones and sort alphabetically; directories before files.
+  Preserve meaningful order, such as document sections, with a comment only
+  where it may look accidental.
+- In user interfaces, use the framework's standard components with as little
+  custom code and styling as possible and apply each fix consistently across
+  the app. Keep labels on one line, centre empty and loading states and keep
+  existing behaviour unless asked to change it.

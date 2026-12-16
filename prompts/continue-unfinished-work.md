@@ -6,4 +6,4 @@ Recover scope, decisions and authorised next steps from the main-checkout todo.m
 
 Resume verified unowned work in this session. Verify delivery, reconcile todo.md and report remaining owners or blockers.
 
-List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. For decisions, label options a., b., c., with the recommendation first. Include delivery and cleanup status where relevant.
+List completed items as 1., 2., 3., each with its outcome and any verification. Number open findings separately. Include delivery and cleanup status where relevant.
