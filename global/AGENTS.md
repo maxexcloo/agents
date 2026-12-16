@@ -35,10 +35,10 @@
   measurements and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Start an agent the user asks for as a standalone Orca agent under
-  the owning project unless they want its result back, and close agents you
-  started once their work is delivered. Where agents share a place, check for
-  and coordinate with the others, keep one owner per change, commit from your
-  own worktree and do not run heavy tests or builds at the same time.
+  the owning project unless they want its result back, and close the agents
+  you supervise once their work is delivered. Where agents share a place, check
+  for and coordinate with the others, keep one owner per change, commit from
+  your own worktree and do not run heavy tests or builds at the same time.
 - Use agent-browser for browser checks; never install Playwright or other
   browsers for them. Do not take control of the desktop or open the user's
   browser without asking.
