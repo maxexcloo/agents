@@ -34,9 +34,11 @@
   once done, dropped or stale and delete the file once empty. Keep evidence,
   measurements and history in reports, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
-  things up. Where agents share a place, keep one owner per change, commit from
-  your own worktree, coordinate edits to shared files and do not run heavy tests
-  or builds at the same time.
+  things up. Start an agent the user asks for as a standalone Orca agent under
+  the owning project unless they want its result back, and close agents you
+  started once their work is delivered. Where agents share a place, check for
+  and coordinate with the others, keep one owner per change, commit from your
+  own worktree and do not run heavy tests or builds at the same time.
 - Use agent-browser for browser checks; never install Playwright or other
   browsers for them. Do not take control of the desktop or open the user's
   browser without asking.
