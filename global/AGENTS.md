@@ -16,7 +16,7 @@
   covers. Ask only for missing intent or authority that materially affects it,
   early, all at once and interactively where the agent can, and keep doing
   independent work meanwhile. Number questions and letter their options with
-  the recommendation first, record open ones in `todo.md` and take safe
+  the recommendation first, open an issue for anything deferred and take safe
   reversible defaults.
 - Give long-running goals a finite deliverable. Continue independent work, then
   park at the relevant wake or decision boundary. Use agent notifications or
@@ -30,12 +30,11 @@
   resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
-- Keep `todo.md` only at the root of the main checkout (first in
-  `git worktree list`, ignored by Git). Never create it in a worktree. Read it
-  before starting. Add each open item as it arrives on one short line with
-  owner and state, in priority order with `##` sections as needed. Remove items
-  once done, dropped or stale and delete the file once empty. Keep evidence,
-  measurements and history in reports, PRs or Git.
+- Track open work in GitHub Issues rather than `todo.md`: use the owning
+  repository's Issues for public, non-sensitive work and the private
+  `maxexcloo/ops` repository for homelab, security, personal or cross-repo
+  items. Link PRs to close issues automatically and keep evidence, measurements
+  and history in issues, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Start an agent the user asks for as a standalone Orca agent under
   the owning project unless they want its result back, and close the agents
