@@ -30,11 +30,12 @@
   resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
-- Track open work in GitHub Issues rather than `todo.md`: use the owning
-  repository's Issues for public, non-sensitive work and the private
-  `maxexcloo/ops` repository for homelab, security, personal or cross-repo
-  items. Link PRs to close issues automatically and keep evidence, measurements
-  and history in issues, PRs or Git.
+- Track open work in GitHub Issues rather than `todo.md`: default to the owning
+  repository's Issues for non-sensitive work and use private `maxexcloo/ops`
+  only for security findings, live-host or personal notes and cross-repo items.
+  Link PRs to close public issues automatically; close private `maxexcloo/ops`
+  issues with `gh issue close` after merging instead of referencing them in
+  public PRs. Keep evidence, measurements and history in issues, PRs or Git.
 - Split large independent work across parallel agents when it materially speeds
   things up. Start an agent the user asks for as a standalone Orca agent under
   the owning project unless they want its result back, and close the agents
