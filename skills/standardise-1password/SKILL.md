@@ -19,6 +19,9 @@ description: Audit or reconcile 1Password vault organisation, item naming, field
 
 ## Naming
 
+- Reference 1Password items and other external records by title, never by
+  generated ID. Where a title cannot be expressed, such as a colon in an
+  `op://` reference, use the ID with a comment naming the title.
 - Upstream API keys: `provider-<provider>[-<number>]-api-key`; access tokens:
   `provider-<provider>[-<number>]-<token-type>-token`. Keep them in the
   consuming application's item.

@@ -22,9 +22,12 @@
   park at the relevant wake or decision boundary. Use agent notifications or
   one bounded CI watch. Avoid wrapping a managed wait in another polling loop.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
-  change producers and consumers together and remove the old path. When
-  removing anything, remove its whole footprint (configuration, consumers,
-  outputs, tests and documentation) and keep shared resources still in use.
+  change producers and consumers together and remove the old path. Before
+  removing, renaming or replacing something, trace its consumers and verify any
+  replacement first; absence from one search, age or inactivity does not make
+  something unused. When removing anything, remove its whole footprint
+  (configuration, consumers, outputs, tests and documentation) and keep shared
+  resources still in use.
 - Preserve intended behaviour and unrelated user changes. Fix regressions your
   work causes and documentation it makes wrong.
 - Keep `todo.md` only at the root of the main checkout (first in
@@ -76,9 +79,6 @@
 - Add tests only where they protect behaviour that matters; prefer few, simple
   tests over broad suites. Do not add a test per fix, test that removed things
   stay absent or assert exact timing.
-- Before removing, renaming or replacing something, trace its consumers and
-  verify any replacement first. Absence from one search, age or inactivity does
-  not make something unused.
 - Do not run heavy builds (firmware, images, app bundles, release artefacts)
   locally where CI builds them unless the user agrees; verify through the
   project's workflow, such as a dispatch from a branch that does not publish.
@@ -113,11 +113,12 @@
   Give requested status as done, remaining, blockers and rough ETA. Summarise
   CI by required status and the first failing job. Return only the frames that
   prove the behaviour in visual checks and keep the rest as files.
-- Keep the final report short: status, material changes, verification, blockers
-  and delivery state, linking each PR, issue, release or page it names. Report
-  material exceptions once. Use **Done**, **Waiting** or **Blocked**; checks
-  that could not run prevent an unqualified Done. End with numbered next steps
-  when real ones remain; when nothing is left, say so.
+- Keep the final report short: status (**Done**, **Waiting** or **Blocked**;
+  checks that could not run prevent an unqualified Done), completed items with
+  outcomes and verification, numbered open findings or blockers, delivery and
+  cleanup state (linking each PR, issue, release or page), and numbered next
+  steps when real ones remain (otherwise say nothing is left). Report material
+  exceptions once.
 - For site or app work, leave a local preview running and report its URL unless
   impractical. Distinguish sample data from live behaviour.
 
@@ -129,9 +130,6 @@
   credential tools, never in command arguments or shell tracing. If a tool
   cannot keep values out of context, use a local path or ask for the missing
   capability.
-- Reference 1Password items and other external records by title, never by
-  generated ID. Where a title cannot be expressed, such as a colon in an
-  `op://` reference, use the ID with a comment naming the title.
 - Scan for secrets only through the scanner's own redaction, such as
   `gitleaks --redact`; never filter matches with ad-hoc `grep` or `sed`.
 - Inventory files with `git ls-files`, not shell globs, so ignored secret files
@@ -158,29 +156,13 @@ findings.
   performs.
 - State each invariant and behaviour once, in project `AGENTS.md`, a local
   comment or the docs, not several.
-- Prefer Mise for tasks and npm for package-specific operations. Inherit global
-  Mise tools and declare only project-specific ones.
-- Keep checks fast and single-layered: run independent jobs in parallel, cancel
-  superseded runs, and never run a validator both directly and through a nested
-  task.
-- Use major tags for GitHub Actions, `latest` for CI and Mise tools unless one
-  must be held back (say why in a one-line comment), and exact versions for
-  deployed images, charts and providers. Provider compatibility ranges are fine
-  when a committed lockfile pins exact versions. Never pin digests or Action
-  SHAs, except `latest@sha256:` for an image that publishes only `latest`. Keep
-  lockfiles and let Renovate update pins.
-- Do not vendor third-party code; consume it as a package or a pinned
-  dependency.
 - Keep `README.md` to purpose and short usage, never feature descriptions or
-  behaviour the code or UI already shows. Add other docs only when someone
-  needs them to set up, run or operate the project, in the project root unless
-  volume or convention warrants a subdirectory, and never to describe new
-  features or changes. Let source, configuration and tests own changing
+  behaviour the code or UI already shows. Add other docs only for setup,
+  running or operations, in the project root unless volume or convention
+  warrants a subdirectory. Let source, configuration and tests own changing
   inventories, settings and implementation details. Use Git history as the work
   log, with one outcome per imperative commit. Create no unsolicited reports,
   migration notes or placeholders.
-- Preserve licences and legal text. New projects without an overriding
-  requirement use canonical AGPL-3.0.
 
 ### Style & Sorting
 

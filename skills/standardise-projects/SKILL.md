@@ -22,8 +22,11 @@ changing it would only churn.
   native failure, such as `git apply`'s, is enough.
 - Delete project `AGENTS.md` and README text that repeats global rules or
   another file.
-- Replace vendored third-party copies with their package; where upstream
+- Do not vendor third-party code; consume it as a package or a pinned
+  dependency. Replace vendored copies with their package; where upstream
   publishes none, report the copy as a question.
+- Preserve licences and legal text. New projects without an overriding
+  requirement use canonical AGPL-3.0.
 - Remove explicit defaults only after checking effective behaviour; keep values
   that state policy or platform differences.
 - Read only the tooling sections relevant to the project.

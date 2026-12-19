@@ -16,11 +16,12 @@
 
 ## GitHub Actions
 
-- Use an Action's default branch where it publishes no major tag.
+- Keep checks fast and single-layered: run independent jobs in parallel, group
+  concurrency by workflow and ref (cancelling superseded runs, never release
+  tag runs), and never run a validator both directly and through a nested task.
 - Scope secrets to the steps that need them and set `persist-credentials: false`
   on checkout.
-- Group concurrency by workflow and ref, and never cancel release tag runs.
-  Prefer always building or `paths-ignore` over custom change detection.
+- Prefer always building or `paths-ignore` over custom change detection.
 - Split jobs or shard suites only when they take more than a few minutes.
 - Gate image publication by building with `load` and smoke-testing, then
   pushing from the builder cache; push no candidate tags and add no image
@@ -51,8 +52,10 @@
 
 ## Mise
 
-- Inherit global tasks. Override a global tool only for real compatibility,
-  preferring a compatible system install (`system`).
+- Prefer Mise for tasks and npm for package-specific operations. Inherit global
+  Mise tools and tasks, declaring only project-specific tools; override a
+  global tool only for real compatibility, preferring a compatible system
+  install (`system`).
 - Use Oxfmt with defaults for supported formats, configured only for a real need
   such as ignoring generated files.
 - Keep single-command `run` values inline; write several commands as a multiline
@@ -84,3 +87,14 @@
   unnecessary tool rather than maintaining its tree.
 - A tool's footprint includes its declarations, lockfiles and CI setup; check
   the resolved graph after removing one.
+
+## Versions & Pinning
+
+- Use major tags for GitHub Actions (or an Action's default branch where it
+  publishes no major tag), `latest` for CI and Mise tools unless one must be
+  held back (say why in a one-line comment), and exact versions for deployed
+  images, charts and providers.
+- Provider compatibility ranges are fine when a committed lockfile pins exact
+  versions. Never pin digests or Action SHAs, except `latest@sha256:` for an
+  image that publishes only `latest`. Keep lockfiles and let Renovate update
+  pins.
