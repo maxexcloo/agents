@@ -1,3 +1,5 @@
+# Clean Up Git & Orca
+
 If launched inside a Git repo, work only on that repo in this session. Otherwise start from ~/Projects and use the Git repos directly inside it, counting each repo once across worktrees. Report the scope and stop if none match. On macOS, run the same pass on Mercury's ~/Projects at the same time, using the Mercury Orca environment for Orca state and ssh mercury for Git, and report each host.
 
 Inspect Git, PRs, issues, todo items and Orca sessions. Use orca-cli for Orca state and removals.

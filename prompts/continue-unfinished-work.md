@@ -1,3 +1,5 @@
+# Continue Unfinished Work
+
 If launched inside a Git repo, work only on that repo in this session. Otherwise start from ~/Projects and use the Git repos directly inside it, counting each repo once across worktrees. Report the scope and stop if none match.
 
 Recover scope, decisions and authorised next steps from the main-checkout todo.md, Git, PRs and relevant Atuin or Orca history. Check Orca for active owners before taking over. Use orca-cli to coordinate with active owners and report unresolved ownership.
