@@ -29,11 +29,12 @@
   PRs).
 - In Orca, run requested tasks as standalone workspaces under the owning project
   unless results are needed back, close supervised workers once delivered and
-  use native Orca status, comments, references and mail to coordinate. Send
-  orchestration mail only for real questions, shared-contract changes or
-  actionable handoffs (no ack spam). Orchestration mail never resolves pending
-  user questions—if it wakes you while questions or a final summary await the
-  user, re-show them concisely at the end of your turn.
+  use native status, comments and references. Read sibling state passively first
+  (Git/PRs, or in Orca `worktree ps` / `agent read`) instead of waking another
+  agent; message peers only for real questions or handoffs, never status or FYI
+  blasts. Only a direct message from the user resolves pending questions—if a
+  peer message wakes you while waiting on the user, keep the turn brief and
+  re-show your short summary and unanswered questions at the end.
 - Use Orca's browser or `agent-browser` for browser checks; never install
   Playwright or other browsers, and never open the user's desktop browser
   without asking.
