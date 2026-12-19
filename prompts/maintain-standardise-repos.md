@@ -1,9 +1,9 @@
 # Maintain & Standardise Repos
 
-If launched inside a Git repo, work only on that repo in this session. Otherwise start from ~/Projects and use the Git repos directly inside it, counting each repo once across worktrees. Report the scope and stop if none match.
+Scope: this repo if launched inside one, otherwise the Git repos directly under `~/Projects` (counted once across worktrees).
 
-For a single-repo launch, do the review and delivery yourself. For a ~/Projects pass, use orca-cli to hand each repo to its own standalone Orca agent in parallel as capacity permits, using the selected agent with its configured defaults. Give each agent its exact repo path and a self-contained brief. Tell each agent to do its own review without spawning reviewers, report in its own session and leave that session open for inspection. Reuse a clean, unowned main checkout or use a separate top-level Orca worktree when isolation is needed.
+For a single repo—or tiny/static repos with no open issues, PRs or CI failures—do the pass directly. For larger repos in a `~/Projects` pass, use `orca-cli` to dispatch standalone Orca agents in parallel with the exact repo path and a self-contained brief (no sub-reviewers; leave each session open).
 
-For each repo, run standardise-projects, then maintain-projects. Look for simplification, duplication, dead code and convention drift. Check Git and relevant Atuin or Orca history for recurring corrections. Trace consumers and fix confirmed recurring issues under project review rules. Apply other findings only where authorised.
+Run `standardise-projects`, then `maintain-projects`. Focus on broken things, real complexity, duplication and recurring issues from Git/Atuin history; skip cosmetic churn and favour "nothing needs changing" on clean repos. Fix confirmed issues under project review rules and apply other findings only where authorised.
 
-For a ~/Projects pass, report which agent took each repo and list any repos Orca could not dispatch as uncovered. Clean up other merged task leftovers.
+For a `~/Projects` pass, report which agent took each repo, any uncovered repos and any merged leftovers cleaned up.

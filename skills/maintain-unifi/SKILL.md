@@ -7,39 +7,32 @@ description: Audit or complete a requested UniFi Network maintenance pass coveri
 
 ## Inventory
 
-- Discover the controller, site and current tool schemas. Settings managed by a
-  repository (names, reservations, interfaces) are changed there, or the next
-  deployment reverts them.
+- Discover the controller, site and current tool schemas. Change
+  repository-managed settings (names, reservations, interfaces) in their owning
+  repo so deployments do not revert them.
 - Key every device and client by MAC, never display name, vendor guess or IP.
   Keep explicit device exclusions throughout.
-- Inventories differ: adopted and pending devices, active clients, saved clients
-  and offline history are separate populations, and a tool may cover only some.
-  Follow pagination and time filters, check what each tool option actually
-  returns, and say what each source covered.
+- Adopted/pending devices, active clients, saved clients and offline history
+  are separate inventories; follow pagination and time filters and note what
+  each source covered.
 
 ## Review
 
-- Current faults first, separated from expected states such as idle clients
-  or deliberately unused ports. Join history with a fresh active list before
-  calling anything offline or ongoing.
-- Naming against the local inventory and, when asked, Home Assistant's device
-  registry. Distinguish missing configuration from default or sparse metadata,
-  and resolve ambiguous matches before naming. One device can appear under
-  several interfaces or MACs, so duplicate names need not mean duplicate
-  devices.
-- WLAN, VLAN and firewall settings against the user's intended access model.
-  Read effective settings, not dormant or legacy fields, and judge rules by the
-  traffic they actually allow. Network separation is not isolation unless
-  routing rules enforce it. Preserve required integrations and previously
-  accepted exceptions.
+- Lead with current faults, separated from idle clients or intentionally unused
+  ports. Join history with a fresh active list before calling anything offline
+  or ongoing.
+- Check naming against the local inventory (and Home Assistant's device
+  registry when asked). Resolve ambiguous matches before renaming; one device
+  may appear under several MACs/interfaces.
+- Review effective WLAN, VLAN and firewall rules against intended access, not
+  dormant/legacy fields. Network separation is not isolation unless routing
+  rules enforce it; preserve required integrations and accepted exceptions.
 
 ## Clean Up & Verify
 
-- Tie each approved rename or removal to its MAC, and know what the operation
-  removes and what it does not. Sparse metadata alone is no reason to remove a
-  client.
-- Check which credential each operation needs; read access does not imply write
-  or history access. Do not turn device maintenance into MCP implementation
-  work.
-- Read changes back from the view the user sees, against fresh active, saved and
-  offline-history inventories.
+- Tie each approved rename or removal to its MAC and know what it affects;
+  sparse metadata alone is no reason to remove a client.
+- Check credential scope per operation (read access does not imply write or
+  history access) and do not drift into MCP implementation work.
+- Read changes back against fresh active, saved and offline-history
+  inventories.

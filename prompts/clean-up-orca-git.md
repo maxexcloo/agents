@@ -1,11 +1,7 @@
 # Clean Up Git & Orca
 
-If launched inside a Git repo, work only on that repo in this session. Otherwise start from ~/Projects and use the Git repos directly inside it, counting each repo once across worktrees. Report the scope and stop if none match. On macOS, run the same pass on Mercury's ~/Projects at the same time, using the Mercury Orca environment for Orca state and ssh mercury for Git, and report each host.
+Scope: this repo if launched inside one, otherwise the Git repos directly under `~/Projects` (counted once across worktrees). On macOS, run the same pass on Mercury's `~/Projects` via the Mercury Orca environment and `ssh mercury`, and report each host.
 
-Inspect Git, PRs, issues and Orca sessions. Use orca-cli for Orca state and removals.
+Use `orca-cli` for Orca state and removals. Start with `orca workspace cleanup preview` / `orca workspace cleanup run` where available, then remove remaining inactive, clean worktrees and branches with verified merge evidence (ancestry or confirmed squash merge), and clear duplicate or stale Orca projects or host setups. Preserve open sessions, unmerged work, unrelated stashes and Renovate PRs. If Orca state is unavailable, continue Git checks and keep worktrees or branches whose ownership is unclear.
 
-Reconcile Orca with Git through orca-cli. Make every repo in scope an Orca project named after its repo directory, with no duplicate or stale projects, host setups or workspaces. Put every worktree, including agent and subagent worktrees, under its own project and parent it to the workspace that started it, or to the project main checkout when that is unclear. Name each main checkout workspace after its repo and every other workspace after its task or branch, and fix names that do not match.
-
-Remove only inactive, clean leftovers with verified merge evidence, including squash merges. Preserve open sessions, unmerged work and unrelated stashes. If Orca state is unavailable, continue Git checks and preserve checkouts and branches whose ownership is unclear. Leave Renovate PRs to Renovate.
-
-Return safe checkouts to main, pull, push verified local commits on main and prune stale refs. Close issues and PRs that merged work has resolved and report the rest. Report merged changes whose apply or deploy step has not run, such as chezmoi or OpenTofu. Verify the final state and report removals and anything held.
+Return safe checkouts to `main`, pull, push verified local commits on `main` and prune stale refs. Close issues and PRs resolved by merged work, and report merged changes whose apply or deploy step (such as `chezmoi` or OpenTofu) has not run. Verify the final state and report removals and anything held.

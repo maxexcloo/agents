@@ -7,24 +7,18 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
 
 ## Inventory
 
-1. Current failures: services, storage, backups and sync jobs. Separate them
-   from historical errors and devices that are expected to be offline.
-2. Requested updates: compare installed versions with release notes for
+1. Current faults in services, storage, backups and sync jobs—separated from
+   historical errors and hosts expected to be offline.
+2. Requested updates: compare installed versions against release notes for
    migrations and restarts.
 
-## Fix
+## Fix & Verify
 
-- Find the owner of each setting (repository, platform, package or application)
-  and fix it there, so the next deployment does not undo the fix.
-- Keep one installation owner per tool and leave system interpreters
-  untouched.
+- Fix each setting at its owner (repository, platform, package or application)
+  so the next deployment does not revert it.
+- Keep one installation owner per tool and leave system interpreters untouched.
 - Trace data, mounts, snapshots, backups and sync consumers before moving or
-  removing anything. Keep large or shared runtime data outside repositories,
-  and never let repository defaults overwrite live runtime data.
-- Preserve administrative access through network or authentication changes, and
-  keep downtime proportional. Do not add unsolicited backup layers, automation
-  or shared resources as incidental cleanup.
-
-## Verify
-
-Check the affected workflow from its client.
+  removing anything. Keep large or shared runtime data outside repositories and
+  never let repository defaults overwrite live data.
+- Preserve administrative access across network or auth changes, keep downtime
+  proportional and verify the affected workflow from its client.

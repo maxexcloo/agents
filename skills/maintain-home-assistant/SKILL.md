@@ -5,58 +5,66 @@ description: Audit or complete a requested Home Assistant maintenance pass cover
 
 # Maintain Home Assistant
 
-Read the `home-assistant-best-practices` skill first; the Home Assistant MCP
-server serves it as the `skill://home-assistant-best-practices/SKILL.md`
-resource. It covers native triggers and helpers, templates, automation modes,
-`device_id`, backups and the generic rename workflow. This skill adds the audit
-and this home's policy.
+Read `skill://home-assistant-best-practices/SKILL.md` from the Home Assistant
+MCP server first (it covers native triggers/helpers, templates, automation
+modes, `device_id`, backups and the generic rename workflow). This skill adds
+the audit workflow and local conventions.
 
-1. Check correctness first, then behaviour, then organisation, using
-   [Audit Checks](references/checks.md). Run every section, including minor
-   organisation checks.
-2. Before any change, rename or deletion, follow
-   [Changes & Verification](references/changes.md).
-3. For requested updates, compare installed versions with official release notes
-   for core, apps, integrations, HACS, blueprints and firmware in scope, and
-   identify reloads and affected automations. ESPHome firmware follows the
-   `esphome` repository's `AGENTS.md`.
+## Inventory & Tools
 
-## Inventory
+Discover current tool schemas, follow `has_more`/`next_offset` pagination and
+treat errors or partial results as gaps. Entity search alone misses stored
+helpers and consumers.
 
-Tool fields depend on the installed version: discover current schemas, follow
-`has_more`/`next_offset` pagination and treat errors or partial results as gaps.
-Entity search alone misses stored helpers and consumers. Collect:
+- Collect entities, areas, floors, categories, labels, dashboards and
+  integrations.
+- Collect helpers via `ha_config_list_helpers(helper_type="all", limit=200)`
+  where supported, otherwise query storage and config-entry helpers separately.
+- Check Repairs via `ha_get_system_health(include="repairs")` before and after
+  changes; check config via `include="config_check"` after config edits.
+- Key tools: `ha_config_get_dashboard(query=...)`, `ha_get_automation_traces`,
+  `ha_get_history`, `ha_get_state`, `ha_get_entity`, `ha_search` and
+  `ha_set_entity`.
 
-- Entities, areas, floors, categories, labels, dashboards and integrations.
-- Helpers with `ha_config_list_helpers(helper_type="all", limit=200)` where
-  supported, otherwise storage and Config Entry helpers separately: counter,
-  input helpers, person, schedule, tag, timer, zone, groups, min/max, templates,
-  thresholds, time-of-day, switch-as-X and utility meters.
-- Repairs with `ha_get_system_health(include="repairs")`, before and after the
-  fix batch.
+## Audit Focus
 
-## Findings
+Judge against this home's own policy (discovered from the system), never
+another home's taxonomy. Name the entity and cite the config field, trace,
+state, Repair or log. Check in order:
 
-Judge against this home's own policy, discovered from the system, never another
-home's taxonomy. A policy choice is not a bug; say so. Classify each finding:
+1. **Correctness:** active Repairs (recheck if older than the latest change),
+   broken entity/service/field references in callable automations, scripts,
+   scenes, helpers or dashboards, missing helpers, runtime trace errors,
+   triggers on persistently unavailable entities and failing integrations
+   (ignoring deliberately disabled or powered-off ones).
+2. **Behavioural Risk:** conflicting writers to the same target, controller
+   gesture/timing mismatches, overly broad area/group targets, modes or
+   overrides with no reliable off-path, misleading descriptions, inconsistent
+   sibling automations and wrong notification recipients.
+3. **Updates (when requested):** compare installed versions against official
+   release notes for core, apps, integrations, HACS, blueprints and firmware;
+   note required reloads and affected automations. ESPHome firmware follows
+   `esphome/AGENTS.md`.
+4. **Organisation & Bloat:** area/floor assignments that dashboards or targeting
+   rely on, inconsistent hiding/icons, voice exposure (check directly—registry
+   metadata does not show it), unused/duplicate entities or stale disabled
+   automations, and orphaned objects (deletion candidates, not auto-safe). Do
+   not rename entity IDs for looks; if the home regenerates entity IDs, read
+   expected IDs via `config/entity_registry/get_automatic_entity_ids` and fix
+   integration-side source names instead.
 
-- **Correctness:** broken references, runtime failures, invalid services,
-  missing helpers, dead triggers or active Repairs.
-- **Behavioural Risk:** working config that can act wrongly or conflict.
-- **Maintenance:** duplicated patterns, stale names or hard-to-maintain
-  structure.
-- **Cosmetic:** metadata, ordering, redundant defaults, noisy entities.
+## Changes & Verification
 
-Grade severity by consequence:
-
-1. **Critical:** safety, security, leak detection, locks, alarms, critical
-   presence, backups or critical notifications.
-2. **High:** broken room workflows or routines, or conflicts and misleading
-   descriptions likely to cause wrong behaviour.
-3. **Medium:** non-critical dashboard or optional-target failures, or limited
-   maintenance and behavioural risk.
-4. **Low:** cosmetic naming, icons, metadata, ordering or redundant config.
-
-An active Repair, missing entity or unusual mode is evidence to investigate, not
-a severity. Name the entity and cite the config field, trace, state, Repair or
-log.
+- Fetch current config and pass `config_hash` where supported; registry edits
+  have no hash, so save the inverse and edit narrowly.
+- Before deleting or renaming, trace internal consumers (including area sensor
+  registry settings, scenes, helpers and dashboards) and consider external
+  consumers (voice, manual use, history).
+- Treat any display-name change that can regenerate entity IDs as a rename and
+  read back the ID. Confirm tools can update every consumer before renaming;
+  note that a rename briefly marks the entity unavailable and can fire loose
+  state triggers.
+- Read back saved changes, search consumers for old entity-bounded references
+  and exercise affected scenarios through their real triggers (manual action
+  runs and config checks do not test triggers or timing). Metadata-only edits
+  need no restart.

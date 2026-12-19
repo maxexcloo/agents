@@ -7,37 +7,31 @@ description: Audit or reconcile 1Password vault organisation, item naming, field
 
 ## Discover
 
-- Use metadata only. Check an item-detail response's schema before reading it;
-  it may contain credentials even when you need only names.
-- Separate repository-generated fields, which you fix at their source, from
-  manually supplied credentials.
-- Trace each item through applications, deployments, CI and shared accounts.
-  Consumers use titles and field labels, so a rename updates every reference
+- Use metadata only; check item-detail response schemas before reading them so
+  credentials stay out of context.
+- Separate repository-generated fields (fix at source) from manual credentials.
+- Trace consumers across apps, deployments, CI and shared accounts—consumers
+  reference titles and field labels, so renames update every reference
   together.
-- Compare duplicates through metadata and lineage; examine historical
-  credentials only within the requested scope.
 
 ## Naming
 
-- Reference 1Password items and other external records by title, never by
-  generated ID. Where a title cannot be expressed, such as a colon in an
-  `op://` reference, use the ID with a comment naming the title.
+- Reference items by title, never generated ID. Where a title cannot be
+  expressed (such as a colon in an `op://` reference), use the ID with a
+  comment naming the title.
 - Upstream API keys: `provider-<provider>[-<number>]-api-key`; access tokens:
-  `provider-<provider>[-<number>]-<token-type>-token`. Keep them in the
-  consuming application's item.
-- Gateway-issued client keys: `virtual-key-<consumer>`; administration keys:
-  `master-key`. Keep them in the gateway's item.
-- Keep descriptive names for application, database and sign-in secrets.
-- Group custom fields by purpose, with OAuth and OIDC under `Authentication`,
-  and remove empty groups. Keep standard username, password and URL fields,
-  website URLs, labels and primary flags.
-- Do not repeat in a title or tag the scope the vault already gives.
+  `provider-<provider>[-<number>]-<token-type>-token` (in the consuming app's
+  item).
+- Gateway client keys: `virtual-key-<consumer>`; admin keys: `master-key` (in
+  the gateway's item).
+- Group custom fields by purpose (OAuth/OIDC under `Authentication`), remove
+  empty groups, preserve standard fields/URLs/labels/primary flags and do not
+  repeat the vault scope in titles or tags.
 
 ## Reconcile & Verify
 
-- Compare required fields and access scopes with each consumer's schema. Reread
-  metadata before editing and verify the saved item and its consumers.
-- Run authorised login tests only to verify reconciliation: use bounded attempts
-  with a known candidate, stop on lockout or rate limits, and verify an
-  authenticated operation against the intended endpoint, not just the login.
-  Password login does not verify SSO.
+- Compare required fields and scopes against each consumer's schema, reread
+  metadata before editing and verify saved items and consumers.
+- Run authorised login checks only to verify reconciliation: use bounded
+  attempts, stop on lockout/rate limits and verify an authenticated call
+  against the intended endpoint (password login does not verify SSO).

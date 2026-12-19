@@ -1,7 +1,7 @@
 # Learn From Sessions
 
-Review my agent sessions and Atuin history from the last 30 days. On macOS, include Mercury's sessions at the same time. Skip worker dispatches, automations and compaction summaries.
+Review my agent sessions (`orca search` and Atuin history) from the last 30 days. On macOS, include Mercury's sessions at the same time. Skip worker dispatches, automations and compaction summaries.
 
-Find requests I repeat, corrections I keep making and preferences agents missed. Compare each with the global AGENTS.md and skills in ~/Projects/agents, project AGENTS.md files and Orca quick commands. Ignore one-offs and anything already covered unless agents keep missing it.
+Find repeated requests, recurring corrections and preferences agents missed. Compare each against `~/Projects/agents` (`global/AGENTS.md`, `skills/`, `prompts/`) and project `AGENTS.md` files. Ignore one-offs and anything already covered unless agents keep missing it.
 
-For each confirmed gap, give the evidence, how often it recurred and the smallest instruction, skill or quick command change that closes it. Apply instruction and skill fixes under the agents repo's review rules. Propose quick command changes for approval.
+For each confirmed gap, give the evidence, frequency and the smallest change that closes it (or an older rule to remove/merge). Apply instruction and skill fixes under the `agents` repo's review rules, and propose quick-command changes for approval.
