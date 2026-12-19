@@ -20,8 +20,10 @@
   restyle upstream code or docs.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
   update producers and consumers together and remove the old path. Trace
-  consumers before removing or renaming anything, and remove its whole
-  footprint.
+  consumers and verify replacements before removing or renaming anything,
+  removing its whole footprint while keeping shared resources still in use.
+- Preserve intended behaviour and unrelated user changes, and fix regressions
+  you cause.
 - Track open work in GitHub Issues rather than `todo.md`: use the owning
   repository's Issues for non-sensitive work (linked in PRs to auto-close) and
   private `maxexcloo/ops` for security findings, live-host or personal notes and
@@ -56,7 +58,8 @@
 
 - Verify the outcome the user cares about, not a proxy for it. Verify once after
   the last edit (`git diff --check` plus project checks) and state what was
-  checked and what was not exercised.
+  checked and what was not exercised. When tools or views disagree, report the
+  discrepancy rather than acting further to make them agree.
 - Add few, simple tests only where they protect behaviour that matters—not one
   per fix, absence checks or exact timing.
 - Do not run heavy builds (firmware, images, app bundles, release artefacts)
@@ -74,9 +77,10 @@
   `orca worktree rm` for Orca worktrees, and preserve open sessions and
   uncommitted work.
 - Keep replies and final reports short: status (**Done**, **Waiting** or
-  **Blocked**), outcomes and verification, linked PRs/issues/releases and
-  numbered open items or next steps. For site or app work, leave a local preview
-  running and report its URL unless impractical.
+  **Blocked**; checks that could not run prevent an unqualified Done), outcomes
+  and verification, linked PRs/issues/releases and numbered open items or next
+  steps. For site or app work, leave a local preview running and report its URL
+  unless impractical.
 
 ## Secret Values
 
