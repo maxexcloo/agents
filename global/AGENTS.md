@@ -36,7 +36,8 @@
   agent; message peers only for real questions or handoffs, never status or FYI
   blasts. Only a direct message from the user resolves pending questions—if a
   peer message wakes you while waiting on the user, keep the turn brief and
-  re-show your short summary and unanswered questions at the end.
+  re-post your full summary and every still-pending finding, suggestion and
+  question without dropping earlier items.
 - Use Orca's browser or `agent-browser` for browser checks; never install
   Playwright or other browsers, and never open the user's desktop browser
   without asking.
