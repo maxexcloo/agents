@@ -6,65 +6,57 @@ description: Develop, test and release custom Home Assistant integrations distri
 # Build Home Assistant Integrations
 
 Read the repository's `AGENTS.md`, `manifest.json`, `hacs.json` and tests first.
-Follow current Home Assistant developer documentation for the pinned version;
-check deprecations in its release notes before adopting or removing a pattern.
+Follow Home Assistant developer docs and release notes for the pinned version.
 
 ## Setup & Coordinator
 
 - Store per-entry objects in `entry.runtime_data` rather than `hass.data`.
 - Pass `config_entry=entry` to `DataUpdateCoordinator`.
 - Derive config entry, device and entity unique IDs from stable source
-  identifiers through one shared helper. Never use display names, hosts that can
-  change or list positions. Changing an ID requires a registry migration in
-  code; describe upgrades only in release notes.
+  identifiers (never display names, changeable hosts or list positions); share
+  a helper where multiple entities share the scheme. Changing an ID requires a
+  registry migration in code.
 
 ## Config Flows
 
-- Set the unique ID with `async_set_unique_id` and abort duplicates with
-  `_abort_if_unique_id_configured`. Finish reauthentication and reconfigure
+- Prevent duplicates with `single_config_entry: true` in `manifest.json` for
+  single-entry integrations, or `async_set_unique_id` with
+  `_abort_if_unique_id_configured` otherwise. Finish reauth and reconfigure
   steps with `async_update_reload_and_abort`, checking
-  `_abort_if_unique_id_mismatch` unless the step deliberately changes identity.
-- Share connection validation between user, reauthentication, reconfigure and
-  options steps.
-- Test flow paths that risk data loss or block reauthentication.
+  `_abort_if_unique_id_mismatch` unless identity intentionally changes.
+- Share connection validation across user, reauth, reconfigure and options
+  steps, and test flow paths that risk data loss or block reauthentication.
 
 ## Entities
 
-- Set `_attr_has_entity_name = True` and a `translation_key`. Keep names and
-  state labels in `translations/en.json` and icons in `icons.json`, not in code.
-- Mark versions, uptime, counts and other supporting values with
+- Set `_attr_has_entity_name = True` and a `translation_key`; keep names and
+  state labels in `translations/en.json` and icons in `icons.json`.
+- Mark versions, uptime, counts and supporting values with
   `EntityCategory.DIAGNOSTIC`.
 - For `SensorDeviceClass.ENUM`, declare every `options` value with a translated
-  state and map unknown source values to `None`; an unlisted state is an error.
-- Choose `state_class` by meaning: `MEASUREMENT` for instantaneous values,
-  `TOTAL` or `TOTAL_INCREASING` for cumulative ones, none for text, ENUM,
-  timestamps or values that should not have long-term statistics. Check the
-  device class's allowed state classes and units.
+  state and map unknown values to `None` (unlisted states error).
+- Match `state_class` to meaning (`MEASUREMENT`, `TOTAL` / `TOTAL_INCREASING`,
+  or none for text, ENUM, timestamps or non-statistical values) and check
+  device-class unit compatibility.
 
 ## Recorder Statistics
 
-- Import external statistics with a domain-prefixed `statistic_id` and the
-  metadata fields the pinned version requires.
-- Continue sums from `get_last_statistics` run through the recorder executor.
-  Never replace existing history with incomplete or failed replacement data.
-- Meet such invariants with the smallest mechanism; add no recovery path for a
-  state the user can fix with an existing action.
-- Test rebuilds and partial failures against recorder fixtures.
+- When importing external statistics, use a domain-prefixed `statistic_id`,
+  continue sums from `get_last_statistics` via the recorder executor and never
+  overwrite existing history with incomplete or failed data. Add no recovery
+  path for a state the user can fix with an existing action.
 
-## Pins & Checks
+## Pins & Release
 
-- Set the minimum Home Assistant version in `hacs.json` and link to it from
-  the README if needed. Keep the `pytest-homeassistant-custom-component` pin,
-  the Python version used by tests and `manifest.json` requirements compatible
-  with that minimum.
-- Run `mise run check`. CI also runs HACS and Hassfest validation; required CI
-  must pass for the release revision.
-
-## Release
-
-1. Bump `version` in `manifest.json` in a release commit.
-2. Tag the commit `v<version>` and push the tag.
-3. Create the GitHub release with `gh release create v<version>`. State
-   user-visible changes, any change to the minimum Home Assistant version and
-   the verification performed, including any live behaviour that was not
-   exercised.
+- Set the minimum Home Assistant version in `hacs.json` (matching the
+  `Requires Home Assistant <ver>` line in `README.md` while
+  `dotfiles/renovate/home-assistant.json5` tracks it) and keep
+  `pytest-homeassistant`, the test Python version and `manifest.json`
+  requirements compatible with it.
+- Run `mise run check` locally; required CI (including HACS and Hassfest) must
+  pass for the release revision.
+- Release steps:
+  1. Bump `version` in `manifest.json` in a release commit.
+  2. Tag `v<version>` and push the tag.
+  3. Run `gh release create v<version>` noting user-visible changes, any
+     minimum Home Assistant version bump and verification performed.
