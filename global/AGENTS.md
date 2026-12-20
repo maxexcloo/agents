@@ -4,8 +4,9 @@
 
 - Keep it simple. Prefer native features, standard tools, direct code and
   deleting things over adding them. Add a dependency, abstraction, layer,
-  automation, comment or doc only for a concrete, current need—never automate
-  rare manual steps—and make the smallest diff that does the job.
+  wrapper, component, transformer, indirection, automation, comment or doc only
+  for a concrete, current need—never automate rare manual steps—remove ones that
+  no longer earn their keep and make the smallest diff that does the job.
 - Prefer plain, readable literal values over clever derivation, single-use
   constants or indirection. Centralise a value only when duplication causes
   real drift; never add placeholders, transformers or cross-references harder to
