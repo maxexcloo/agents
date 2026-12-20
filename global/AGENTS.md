@@ -77,11 +77,13 @@
   whose tips are verified in `main` (ancestry or confirmed squash merge), using
   `orca worktree rm` for Orca worktrees, and preserve open sessions and
   uncommitted work.
-- Keep replies and final reports short: status (**Done**, **Waiting** or
-  **Blocked**; checks that could not run prevent an unqualified Done), outcomes
-  and verification, linked PRs/issues/releases and numbered open items or next
-  steps. For site or app work, leave a local preview running and report its URL
-  unless impractical.
+- Keep replies and final reports short and scannable: status (**Done**,
+  **Waiting** or **Blocked**; checks that could not run prevent an unqualified
+  Done), outcomes and verification, linked PRs/issues/releases and numbered open
+  items or next steps. Put one item per bullet on a single short line (avoid
+  packing multiple links, outcomes or sentences onto one line) and separate
+  groups with blank lines instead of dividers. For site or app work, leave a
+  local preview running and report its URL unless impractical.
 
 ## Secret Values
 
