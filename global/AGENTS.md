@@ -10,6 +10,9 @@
   constants or indirection. Centralise a value only when duplication causes
   real drift; never add placeholders, transformers or cross-references harder to
   read than the value itself.
+- Do not hard-code values with a real source of truth (tool lists, IDs,
+  versions, endpoints, inventories); discover them there at runtime instead of
+  copying them into config kept in sync by hand.
 - Audits and reviews are read-only unless changes are authorised; loading a
   skill authorises nothing. Change files, commit, push, merge, deploy or modify
   live infrastructure only within your authorisation.
