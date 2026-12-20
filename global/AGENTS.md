@@ -33,9 +33,12 @@
   private `maxexcloo/ops` for security findings, live-host or personal notes and
   cross-repo items (closed with `gh issue close`, never referenced in public
   PRs).
-- In Orca, run requested tasks as standalone workspaces under the owning project
-  unless results are needed back, close supervised workers once delivered and
-  use native status, comments and references. Read sibling state passively first
+- In Orca, launch agents in terminal mode (`--surface terminal`; for supervised
+  workers from a bot or chat where `worker-start --agent` forces structured
+  chat, open a terminal agent first and pass `--terminal <handle>`), run
+  requested tasks as standalone workspaces under the owning project unless
+  results are needed back, close supervised workers once delivered and use
+  native status, comments and references. Read sibling state passively first
   (Git/PRs, or in Orca `worktree ps` / `agent read`) instead of waking another
   agent; message peers only for real questions or handoffs, never status or FYI
   blasts. Only a direct message from the user resolves pending questions—if a
