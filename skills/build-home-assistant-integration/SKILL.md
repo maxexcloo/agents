@@ -48,9 +48,7 @@ Follow Home Assistant developer docs and release notes for the pinned version.
 
 ## Pins & Release
 
-- Set the minimum Home Assistant version in `hacs.json` (matching the
-  `Requires Home Assistant <ver>` line in `README.md` while
-  `dotfiles/renovate/home-assistant.json5` tracks it) and keep
+- Set the minimum Home Assistant version in `hacs.json` and keep
   `pytest-homeassistant`, the test Python version and `manifest.json`
   requirements compatible with it.
 - Run `mise run check` locally; required CI (including HACS and Hassfest) must

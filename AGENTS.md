@@ -5,8 +5,8 @@
   `~/.agents/skills/personal` and as the `agents` Claude Code plugin); agents
   read all three in place.
 - Each `prompts/*.md` file's leading `# Title` is parsed by `dotfiles`
-  (`run_after_orca-settings.mjs` and `orca-ask`) as the Orca quick-command
-  label; keep a `# Title` first line on every prompt.
+  (`scripts/orca-sync.mjs`, run via `mise run orca:sync`, and `orca-ask`) as
+  the Orca quick-command label; keep a `# Title` first line on every prompt.
 - Keep global rules few. Fix a one-off mistake where it happened; add a global
   rule only when the same mistake recurs, written as a general principle, and
   remove or merge an older rule when adding one.
