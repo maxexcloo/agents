@@ -81,9 +81,10 @@
   **Waiting** or **Blocked**; checks that could not run prevent an unqualified
   Done), outcomes and verification, linked PRs/issues/releases and numbered open
   items or next steps. Put one item per bullet on a single short line (avoid
-  packing multiple links, outcomes or sentences onto one line) and separate
-  groups with blank lines instead of dividers. For site or app work, leave a
-  local preview running and report its URL unless impractical.
+  packing multiple links, outcomes or sentences onto one line), use bare URLs
+  for web links instead of `[label](url)` Markdown links, and separate groups
+  with blank lines instead of dividers. For site or app work, leave a local
+  preview running and report its URL unless impractical.
 
 ## Secret Values
 
