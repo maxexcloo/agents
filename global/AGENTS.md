@@ -36,9 +36,10 @@
 - In Orca, launch agents in terminal mode (`--surface terminal`; for supervised
   workers from a bot or chat where `worker-start --agent` forces structured
   chat, open a terminal agent first and pass `--terminal <handle>`), run
-  requested tasks as standalone workspaces under the owning project unless
-  results are needed back, close supervised workers once delivered and use
-  native status, comments and references. Read sibling state passively first
+  requested tasks as workspaces parented to the owning project's main checkout
+  (`--parent-worktree`, never `--no-parent`) unless results are needed back,
+  close supervised workers once delivered and use native status, comments and
+  references. Read sibling state passively first
   (Git/PRs, or in Orca `worktree ps` / `agent read`) instead of waking another
   agent; message peers only for real questions or handoffs, never status or FYI
   blasts. Only a direct message from the user resolves pending questions—if a
