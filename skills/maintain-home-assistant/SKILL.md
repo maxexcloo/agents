@@ -14,23 +14,25 @@ the audit workflow and local conventions.
 
 Discover current tool schemas, follow `has_more`/`next_offset` pagination and
 treat errors or partial results as gaps. Entity search alone misses stored
-helpers and consumers.
+helpers, devices and consumers.
 
-- Collect entities, areas, floors, categories, labels, dashboards and
-  integrations.
+- Collect devices, entities, areas, floors, categories, labels, dashboards and
+  integrations, including `created_at` and `modified_at` timestamps to spot
+  newly added or recently changed items.
 - Collect helpers via `ha_config_list_helpers(helper_type="all", limit=200)`
   where supported, otherwise query storage and config-entry helpers separately.
 - Check Repairs via `ha_get_system_health(include="repairs")` before and after
   changes; check config via `include="config_check"` after config edits.
-- Key tools: `ha_config_get_dashboard(query=...)`, `ha_get_automation_traces`,
-  `ha_get_history`, `ha_get_state`, `ha_get_entity`, `ha_search` and
-  `ha_set_entity`.
+- Key tools: `ha_get_device`, `ha_config_get_dashboard(query=...)`,
+  `ha_get_automation_traces`, `ha_get_history`, `ha_get_state`,
+  `ha_get_entity`, `ha_search` and `ha_set_entity`.
 
 ## Audit Focus
 
 Judge against this home's own policy (discovered from the system), never
 another home's taxonomy. Name the entity and cite the config field, trace,
-state, Repair or log. Check in order:
+state, Repair or log. Run every section in order, including Organisation &
+Bloat:
 
 1. **Correctness:** active Repairs (recheck if older than the latest change),
    broken entity/service/field references in callable automations, scripts,
@@ -45,11 +47,18 @@ state, Repair or log. Check in order:
    release notes for core, apps, integrations, HACS, blueprints and firmware;
    note required reloads and affected automations. ESPHome firmware follows
    `esphome/AGENTS.md`.
-4. **Organisation & Bloat:** area/floor assignments that dashboards or targeting
+4. **Organisation & Bloat:** run a full device and entity registry pass for
+   generated-dashboard visibility (`entity_category`, `hidden_by`,
+   `disabled_by`, `unavailable`/`unknown` state, device association and
+   effective area), newly added or modified entities showing unexpectedly,
+   sibling device inconsistencies (entities enabled, hidden or named
+   differently across the same integration or model), local friendly-name and
+   Title Case conventions, area/floor assignments that dashboards or targeting
    rely on, inconsistent hiding/icons, voice exposure (check directly—registry
    metadata does not show it), unused/duplicate entities or stale disabled
-   automations, and orphaned objects (deletion candidates, not auto-safe). Do
-   not rename entity IDs for looks; if the home regenerates entity IDs, read
+   automations, and orphaned or accumulating devices (deletion candidates, not
+   auto-safe). Do not rename entity IDs for looks, though flag entity IDs that
+   break sibling prefix conventions; if the home regenerates entity IDs, read
    expected IDs via `config/entity_registry/get_automatic_entity_ids` and fix
    integration-side source names instead.
 

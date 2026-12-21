@@ -60,9 +60,10 @@
   `~/Projects`. Check open issues in the owning repository and `maxexcloo/ops`
   first and do not re-flag findings they already track. Do not reopen settled
   choices, report hypotheticals or optional hardening, or open churn PRs for
-  stylistic nitpicks (key order, prose reflow, casing, comments, tiny
-  reminders). Mark uncertain findings as questions; "Nothing needs changing" is
-  a good result.
+  code-repo stylistic nitpicks (key order, prose reflow, casing, comments, tiny
+  reminders)—this does not suppress user-facing UI, dashboard or live-system
+  naming and visibility drift. Mark uncertain findings as questions; "Nothing
+  needs changing" is a good result.
 
 ## Verification & Delivery
 
