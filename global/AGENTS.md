@@ -57,10 +57,12 @@
   number findings with evidence and impact, keeping applied fixes distinct from
   suggestions.
 - Judge against the project's established conventions and sibling projects in
-  `~/Projects`. Do not reopen settled choices, report hypotheticals or optional
-  hardening, or open churn PRs for stylistic nitpicks (key order, prose reflow,
-  casing, comments, tiny reminders). Mark uncertain findings as questions;
-  "Nothing needs changing" is a good result.
+  `~/Projects`. Check open issues in the owning repository and `maxexcloo/ops`
+  first and do not re-flag findings they already track. Do not reopen settled
+  choices, report hypotheticals or optional hardening, or open churn PRs for
+  stylistic nitpicks (key order, prose reflow, casing, comments, tiny
+  reminders). Mark uncertain findings as questions; "Nothing needs changing" is
+  a good result.
 
 ## Verification & Delivery
 
