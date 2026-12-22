@@ -126,6 +126,8 @@ reformat or re-sort them.
 - Use Australian English for prose and owner-controlled names (keep upstream
   names as defined), Title Case with `&` for headings, labels and actions, and
   sentence case for prose.
+- Give times to the user in Sydney time, converting UTC timestamps from tools
+  and logs.
 - Comment only non-obvious behaviour, locally and briefly; never narrate code or
   record fix history.
 - Keep unordered config or list items tidy when editing; never reorder code
