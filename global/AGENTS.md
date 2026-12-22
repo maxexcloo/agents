@@ -39,7 +39,9 @@
   requested tasks as workspaces parented to the owning project's main checkout
   (`--parent-worktree`, never `--no-parent`) unless results are needed back,
   close supervised workers once delivered and use native status, comments and
-  references. Read sibling state passively first
+  references. Keep every host's workspace tree the same: repo main checkouts
+  under the `Projects` folder workspace, Title Case display names (task
+  workspaces named for the task) and agent tabs titled for their task. Read sibling state passively first
   (Git/PRs, or in Orca `worktree ps` / `agent read`) instead of waking another
   agent; message peers only for real questions or handoffs, never status or FYI
   blasts. Only a direct message from the user resolves pending questions—if a
