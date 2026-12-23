@@ -1,9 +1,9 @@
 # Maintain & Standardise Repos
 
-Scope: this repo if launched inside one, otherwise the Git repos directly under `~/Projects` (counted once across worktrees).
+Scope: this repo if launched inside one, otherwise every Git repo directly under `~/Projects` on this host only (counted once across worktrees).
 
-For a single repo—or tiny/static repos with no open issues, PRs or CI failures—do the pass directly. For larger repos in a `~/Projects` pass, use `orca-cli` to dispatch standalone Orca agents in parallel with the exact repo path and a self-contained brief (no sub-reviewers; leave each session open).
+For a single repo—or tiny/static repos with no open issues, PRs or CI failures—do the pass directly. For larger repos in a `~/Projects` pass, use `orchestration` to dispatch supervised Orca workers, at most 8 at a time, with the exact repo path and a self-contained brief (no sub-reviewers).
 
-Run `standardise-projects`, then `maintain-projects`. Focus on broken things, real complexity, duplication and recurring issues from Git/Atuin history; skip cosmetic churn and favour "nothing needs changing" on clean repos. Fix confirmed issues under project review rules and apply other findings only where authorised.
+Run `maintain-projects`. Include commits on `main`, merged PRs and open branches from the last seven days, checking for real bugs, needless complexity, dead support from removed options and unapplied deploys or releases. Focus on broken things, real complexity, duplication and recurring issues from Git/Atuin history; skip cosmetic churn and favour "nothing needs changing" on clean repos. Fix confirmed issues under project review rules and apply other findings only where authorised.
 
-For a `~/Projects` pass, report which agent took each repo, any uncovered repos and any merged leftovers cleaned up.
+For a `~/Projects` pass, report what changed per repo, any uncovered repos, open issues that remain and any merged leftovers cleaned up.
