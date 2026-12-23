@@ -32,7 +32,8 @@
   repository's Issues for non-sensitive work (linked in PRs to auto-close) and
   private `maxexcloo/ops` for security findings, live-host or personal notes and
   cross-repo items (closed with `gh issue close`, never referenced in public
-  PRs).
+  PRs). Prefer separate issues for unrelated work, and keep each issue's main
+  description current rather than leaving updates only in comments.
 - Use Orca's browser or `agent-browser` for browser checks; never install
   Playwright or other browsers, and never open the user's desktop browser
   without asking.
