@@ -38,9 +38,8 @@
   without asking.
 - In Apple Notes, read or change only notes in the iCloud `Notes` folder; never
   open, search or list notes in any other folder.
-- Some offline hosts can be woken through Home Assistant on Luna: look for a
-  `button.homelab_<host>_wake` entity there and press it when a task needs that
-  host.
+- Some offline hosts can be woken through the Home Assistant MCP (Luna) when a
+  task needs them.
 - Any command given to the user to paste must fit on one line without wrapping
   or backslash continuations; put long values in a script for them to run.
 
