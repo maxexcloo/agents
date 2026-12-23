@@ -51,6 +51,8 @@
 - Use Orca's browser or `agent-browser` for browser checks; never install
   Playwright or other browsers, and never open the user's desktop browser
   without asking.
+- In Apple Notes, read or change only notes in the iCloud `Notes` folder; never
+  open, search or list notes in any other folder.
 - Any command given to the user to paste must fit on one line without wrapping
   or backslash continuations; put long values in a script for them to run.
 
