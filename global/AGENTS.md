@@ -33,21 +33,6 @@
   private `maxexcloo/ops` for security findings, live-host or personal notes and
   cross-repo items (closed with `gh issue close`, never referenced in public
   PRs).
-- In Orca, launch agents in terminal mode (`--surface terminal`; for supervised
-  workers from a bot or chat where `worker-start --agent` forces structured
-  chat, open a terminal agent first and pass `--terminal <handle>`), run
-  requested tasks as workspaces parented to the owning project's main checkout
-  (`--parent-worktree`, never `--no-parent`) unless results are needed back,
-  close supervised workers once delivered and use native status, comments and
-  references. Keep every host's workspace tree the same: repo main checkouts
-  under the `Projects` folder workspace, Title Case display names (task
-  workspaces named for the task) and agent tabs titled for their task. Read sibling state passively first
-  (Git/PRs, or in Orca `worktree ps` / `agent read`) instead of waking another
-  agent; message peers only for real questions or handoffs, never status or FYI
-  blasts. Only a direct message from the user resolves pending questions—if a
-  peer message wakes you while waiting on the user, keep the turn brief and
-  re-post your full summary and every still-pending finding, suggestion and
-  question without dropping earlier items.
 - Use Orca's browser or `agent-browser` for browser checks; never install
   Playwright or other browsers, and never open the user's desktop browser
   without asking.
@@ -55,6 +40,32 @@
   open, search or list notes in any other folder.
 - Any command given to the user to paste must fit on one line without wrapping
   or backslash continuations; put long values in a script for them to run.
+
+## Orca & Orchestration
+
+- Mercury is the primary host for agent work; the Mac is a fallback kept current
+  by pulls. Run each pass on one host and never repeat it on the other.
+- Keep every host's workspace tree the same: main checkouts under the `Projects`
+  folder workspace, task workspaces and workers under their project's main
+  checkout (`--parent-worktree`, never `--no-parent`), Title Case display names
+  and workspaces and agent tabs titled for their task.
+- Launch agents in terminal mode (`--surface terminal`; where
+  `worker-start --agent` forces structured chat, open a terminal agent first and
+  pass `--terminal <handle>`). Run requested tasks as their own workspaces,
+  supervising workers only when results are needed back, and use native status,
+  comments and references.
+- Run at most 8 workers per orchestrator. Check them periodically and unblock
+  them; as each finishes, merge its verified work, close it and remove its
+  worktree and branch.
+- Keep one list of every owner ask and remove an item only once verified, using
+  a separate agent to verify when the list is long.
+- Hold questions while other work can continue, then ask the user in your own
+  session, not through another agent, and never ask one twice across agents.
+  Only a direct message from the user resolves them; if a peer wakes you while
+  waiting, briefly re-post your summary and every pending finding, suggestion
+  and question.
+- Read sibling state passively first (Git/PRs, `worktree ps`, `agent read`);
+  message peers only for real questions or handoffs, never status or FYI.
 
 ## Audits & Reviews
 
