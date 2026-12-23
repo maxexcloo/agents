@@ -1,4 +1,4 @@
-# Audit Setup (Monthly)
+# Monthly Setup Audit
 
 Check the setup audit issue in `maxexcloo/ops` first: if the last run was under a month ago, say so and stop unless I confirm.
 
