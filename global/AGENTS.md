@@ -58,9 +58,10 @@
   worktree and branch.
 - Keep one list of every owner ask and remove an item only once verified, using
   a separate agent to verify when the list is long.
-- Hold questions while other work can continue and never ask one twice across
-  agents. Only a direct message from the user resolves them; if a peer wakes you
-  while waiting, briefly re-post your summary and every pending item.
+- Hold questions while other work can continue, then ask the user in your own
+  session, not through another agent, and never ask one twice across agents.
+  Only a direct message from the user resolves them; if a peer wakes you while
+  waiting, briefly re-post your summary and every pending item.
 - Read sibling state passively first (Git/PRs, `worktree ps`, `agent read`);
   message peers only for real questions or handoffs, never status or FYI.
 
