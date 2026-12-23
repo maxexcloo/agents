@@ -44,7 +44,8 @@
 ## Orca & Orchestration
 
 - Mercury is the primary host for agent work; the Mac is a fallback kept current
-  by pulls. Run each pass on one host and never repeat it on the other.
+  by pulls. Run each pass on one host and never repeat it on the other. Push
+  task branches early and often so the other host can take over.
 - Keep every host's workspace tree the same: main checkouts under the `Projects`
   folder workspace, task workspaces and workers under their project's main
   checkout (`--parent-worktree`, never `--no-parent`), Title Case display names
