@@ -10,7 +10,7 @@ Shared agent guidance, task prompts and skills.
   Code plugin via `.claude-plugin/`).
 - **Workstation wiring ([Dotfiles](https://github.com/maxexcloo/dotfiles#setup)):**
   links this checkout into `~/.agents/` and fans it out to Antigravity, Claude
-  Code, OpenCode and Crush, installs upstream skills, wires `agent-guard` hooks
+  Code, OpenCode and Pi, installs upstream skills, wires `agent-guard` hooks
   and syncs prompts to Orca via `mise run orca:sync`.
 - **Project rules (`<repo>/AGENTS.md`):** short, repo-specific scope,
   invariants and verification in each project.
