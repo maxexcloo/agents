@@ -51,8 +51,9 @@
   and workspaces and agent tabs titled for their task.
 - Launch agents in terminal mode (`--surface terminal`; where
   `worker-start --agent` forces structured chat, open a terminal agent first and
-  pass `--terminal <handle>`). Supervise workers only when results are needed
-  back.
+  pass `--terminal <handle>`). Run requested tasks as their own workspaces,
+  supervising workers only when results are needed back, and use native status,
+  comments and references.
 - Run at most 8 workers per orchestrator. Check them periodically and unblock
   them; as each finishes, merge its verified work, close it and remove its
   worktree and branch.
@@ -61,7 +62,8 @@
 - Hold questions while other work can continue, then ask the user in your own
   session, not through another agent, and never ask one twice across agents.
   Only a direct message from the user resolves them; if a peer wakes you while
-  waiting, briefly re-post your summary and every pending item.
+  waiting, briefly re-post your summary and every pending finding, suggestion
+  and question.
 - Read sibling state passively first (Git/PRs, `worktree ps`, `agent read`);
   message peers only for real questions or handoffs, never status or FYI.
 

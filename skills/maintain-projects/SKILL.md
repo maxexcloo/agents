@@ -12,7 +12,8 @@ them alone when they have a reason or changing them would only churn. Skip steps
 whose tooling is absent.
 
 For tiny or static repos with no open issues, PRs or recent CI failures, check
-content and links quickly and stop; do not add boilerplate README sections.
+content and links quickly and stop; do not add boilerplate README sections or
+churn working files for cosmetic tweaks.
 
 ## Inventory
 
