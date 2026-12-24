@@ -52,7 +52,9 @@
 - Keep every host's workspace tree the same: main checkouts under the `Projects`
   folder workspace, task workspaces and workers under their project's main
   checkout (`--parent-worktree`, never `--no-parent`), Title Case display names
-  and workspaces and agent tabs titled for their task.
+  and workspaces and agent tabs titled for their task. Prefer running an
+  orchestrator in the project's main checkout, not a worktree, so its workers
+  sit directly under it.
 - Launch agents in terminal mode (`--surface terminal`; where
   `worker-start --agent` forces structured chat, open a terminal agent first and
   pass `--terminal <handle>`). Run requested tasks as their own workspaces,
