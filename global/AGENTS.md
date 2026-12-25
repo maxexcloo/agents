@@ -154,7 +154,5 @@ reformat or re-sort them.
   and logs.
 - Comment only non-obvious behaviour, locally and briefly; never narrate code or
   record fix history.
-- Keep unordered config or list items tidy when editing; never reorder code
-  layout for alphabetical sorting.
 - In UIs, prefer standard framework components with minimal custom styling; keep
   labels on one line and centre empty and loading states.
