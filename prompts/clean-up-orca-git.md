@@ -2,7 +2,7 @@
 
 Scope: this repo if launched inside one, otherwise the Git repos directly under `~/Projects` on this host only (counted once across worktrees).
 
-Use `orca-cli` for Orca state and removals. Start with `orca workspace cleanup preview` / `orca workspace cleanup run` where available, then remove remaining inactive, clean worktrees and branches with verified merge evidence (ancestry or confirmed squash merge), clear duplicate or stale Orca projects or host setups, and fix workspace parents, display names and agent tab titles that break the global Orca rules. Preserve open sessions, unmerged work, unrelated stashes and Renovate PRs. If Orca state is unavailable, continue Git checks and keep worktrees or branches whose ownership is unclear.
+Use `orca-cli` for Orca state and removals. Start with `orca workspace cleanup preview` / `orca workspace cleanup run` where available, then remove remaining inactive, clean worktrees and branches verified in `main`, clear duplicate or stale Orca projects or host setups, and fix workspace parents, display names and agent tab titles that break global Orca rules. Also preserve unrelated stashes and Renovate PRs. If Orca state is unavailable, continue Git checks and keep worktrees or branches whose ownership is unclear.
 
 For unfinished work, recover its scope, decisions and authorised next steps from GitHub Issues (including `maxexcloo/ops`), Git, PRs and Atuin or Orca history (`orca search`, `orca reference`). Check `orca worktree ps` for an active owner first and coordinate with them via `orca orchestration` rather than taking over; resume verified unowned work in this session and verify its delivery.
 

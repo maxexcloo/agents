@@ -36,8 +36,7 @@ churn working files for cosmetic tweaks.
   (such as `git apply`).
 - Do not vendor third-party code; consume it as a package or pinned dependency.
   Where upstream publishes none, report the vendored copy as a question.
-- Remove project `AGENTS.md` and `README.md` text that repeats global rules or
-  another file.
+- Remove duplicated text between `AGENTS.md`, `README.md` and global rules.
 - Preserve licences and legal text; new projects without an overriding
   requirement use canonical AGPL-3.0.
 - Remove explicit defaults only after checking effective behaviour; keep values
@@ -67,8 +66,7 @@ churn working files for cosmetic tweaks.
   clean build when caches could hide missing dependencies.
 - When checks use shared configuration or Actions, verify against the revision
   CI uses, not only a local copy.
-- In forks, keep only our intended code changes—align with upstream only when
-  the project's `AGENTS.md` says it tracks one, keep portable fixes separate
-  from local config and verify no local behaviour was lost. History rewrites
-  need authorisation: note original commit IDs first and push with
-  `--force-with-lease=<ref>:<expected-commit>`.
+- In forks, align with upstream only when the project's `AGENTS.md` says it
+  tracks one, keep portable fixes separate from local config and verify no local
+  behaviour was lost. History rewrites need authorisation: note original commit
+  IDs first and push with `--force-with-lease=<ref>:<expected-commit>`.

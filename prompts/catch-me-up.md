@@ -11,6 +11,6 @@ Report, one short line each, leaving out empty groups:
 3. **In progress:** who has it and what is left, with an ETA only where there is a basis for one.
 4. **Stuck or broken:** agents that stopped, failed runs and unhealthy services.
 5. **Upstream:** my open PRs and issues elsewhere that were merged, answered or need a reply, and how many are still open.
-6. **Waiting on me:** every open question across sessions in one numbered list, duplicates merged, with lettered options, your recommendation first and the session each answer belongs to. Leave out anything I have already answered.
+6. **Waiting on me:** every open question across sessions in one list, duplicates merged, with your recommendation first and the session each answer belongs to. Leave out anything I have already answered.
 
 When I answer, pass each answer to the session that asked.
