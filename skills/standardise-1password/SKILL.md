@@ -13,6 +13,8 @@ description: Audit or reconcile 1Password vault organisation, item naming, field
 - Trace consumers across apps, deployments, CI and shared accounts—consumers
   reference titles and field labels, so renames update every reference
   together.
+- Compare suspected duplicates by metadata, history and consumers, and name the
+  one to keep before proposing a merge or removal.
 
 ## Naming
 
@@ -24,6 +26,7 @@ description: Audit or reconcile 1Password vault organisation, item naming, field
   item).
 - Gateway client keys: `virtual-key-<consumer>`; admin keys: `master-key` (in
   the gateway's item).
+- Keep descriptive names for application, database and sign-in secrets.
 - Group custom fields by purpose (OAuth/OIDC under `Authentication`), remove
   empty groups, preserve standard fields/URLs/labels/primary flags and do not
   repeat the vault scope in titles or tags.

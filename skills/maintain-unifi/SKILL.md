@@ -21,6 +21,9 @@ description: Audit or complete a requested UniFi Network maintenance pass coveri
 - Lead with current faults, separated from idle clients or intentionally unused
   ports. Join history with a fresh active list before calling anything offline
   or ongoing.
+- List pending firmware and application updates with relevant release notes;
+  install them only when requested.
+- Tell missing configuration apart from defaults and sparse metadata.
 - Check naming against the local inventory (and Home Assistant's device
   registry when asked). Resolve ambiguous matches before renaming; one device
   may appear under several MACs/interfaces.

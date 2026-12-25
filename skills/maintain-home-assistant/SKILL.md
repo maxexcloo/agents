@@ -38,11 +38,18 @@ Bloat:
    broken entity/service/field references in callable automations, scripts,
    scenes, helpers or dashboards, missing helpers, runtime trace errors,
    triggers on persistently unavailable entities and failing integrations
-   (ignoring deliberately disabled or powered-off ones).
-2. **Behavioural Risk:** conflicting writers to the same target, controller
-   gesture/timing mismatches, overly broad area/group targets, modes or
-   overrides with no reliable off-path, misleading descriptions, inconsistent
-   sibling automations and wrong notification recipients.
+   (ignoring deliberately disabled or powered-off ones). Automations that
+   recover state at startup need a trigger that works at startup. Just after a
+   restart, initialising entities and cleared traces are not faults; judge
+   freshness from report timestamps.
+2. **Behavioural Risk:** conflicting writers to the same target, overly
+   broad area/group targets, commands or data the target does not support, modes
+   or overrides with no reliable off-path, routine steps whose intermediate
+   state sets off other automations (cleanup usually goes last), misleading
+   descriptions, inconsistent sibling automations and wrong notification
+   recipients. For buttons, remotes and webhooks, compare recent real events and
+   timing with what the automation or blueprint version expects on every
+   gesture path (single, double, hold, release).
 3. **Updates (when requested):** compare installed versions against official
    release notes for core, apps, integrations, HACS, blueprints and firmware;
    note required reloads and affected automations. ESPHome firmware follows
@@ -54,7 +61,8 @@ Bloat:
    sibling device inconsistencies (entities enabled, hidden or named
    differently across the same integration or model), local friendly-name and
    Title Case conventions, area/floor assignments that dashboards or targeting
-   rely on, inconsistent hiding/icons, voice exposure (check directly—registry
+   rely on, oversized, near-empty or split categories and labels where the home
+   uses them, inconsistent hiding/icons, voice exposure (check directly—registry
    metadata does not show it), unused/duplicate entities or stale disabled
    automations, and orphaned or accumulating devices (deletion candidates, not
    auto-safe). Do not rename entity IDs for looks, though flag entity IDs that
@@ -77,3 +85,4 @@ Bloat:
   and exercise affected scenarios through their real triggers (manual action
   runs and config checks do not test triggers or timing). Metadata-only edits
   need no restart.
+- Confirm no new Repairs or unintended voice exposure changes appeared.

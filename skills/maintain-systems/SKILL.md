@@ -9,7 +9,13 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
 
 1. Current faults in services, storage, backups and sync jobs—separated from
    historical errors and hosts expected to be offline.
-2. Requested updates: compare installed versions against release notes for
+2. Host health: disk and pool capacity, failed units, out-of-memory kills,
+   unexpected restarts, pending reboots and certificates close to expiry.
+3. Backups: age of the last successful run for each job against its schedule,
+   not just whether the job exists.
+4. Kubernetes: node and workload health, and Flux sources and reconciliations
+   that are failing, suspended or behind `main`.
+5. Requested updates: compare installed versions against release notes for
    migrations and restarts.
 
 ## Fix & Verify
@@ -22,3 +28,4 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
   never let repository defaults overwrite live data.
 - Preserve administrative access across network or auth changes, keep downtime
   proportional and verify the affected workflow from its client.
+- Do not add unrequested backup layers, automation or shared resources.

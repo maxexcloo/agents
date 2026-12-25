@@ -21,9 +21,11 @@ churn working files for cosmetic tweaks.
    `-R owner/repo` to `gh` in forks, which otherwise target the parent.
 2. Recent CI failures on the default branch.
 3. Pending updates: Renovate PRs, the Dependency Dashboard issue and embedded
-   versions Renovate misses. Review failed automerges and major upgrades; keep
-   version declarations, CI matrices and runtime setup consistent when updating.
-4. Fix the batch found at the start; leave unrelated discoveries for the next
+   versions Renovate misses. Confirm the dashboard detects each dependency.
+   Review failed automerges and major upgrades; keep version declarations, CI
+   matrices and runtime setup consistent when updating.
+4. Merged work not yet released or deployed, where the project ships releases.
+5. Fix the batch found at the start; leave unrelated discoveries for the next
    pass.
 
 ## Standards
@@ -34,6 +36,8 @@ churn working files for cosmetic tweaks.
   (such as `git apply`).
 - Do not vendor third-party code; consume it as a package or pinned dependency.
   Where upstream publishes none, report the vendored copy as a question.
+- Remove project `AGENTS.md` and `README.md` text that repeats global rules or
+  another file.
 - Preserve licences and legal text; new projects without an overriding
   requirement use canonical AGPL-3.0.
 - Remove explicit defaults only after checking effective behaviour; keep values
@@ -41,6 +45,8 @@ churn working files for cosmetic tweaks.
 
 ## GitHub Settings
 
+- Check descriptions, topics, and merge and branch settings against sibling
+  projects.
 - Paginate repository listings, skip archives and forks unless asked and read
   each repository's detail endpoint. Null fields, plan limits and missing
   permissions are evidence gaps, not disabled features.
