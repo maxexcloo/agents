@@ -6,6 +6,6 @@ Use `orca-cli` for Orca state and removals. Start with `orca workspace cleanup p
 
 For unfinished work, recover its scope, decisions and authorised next steps from GitHub Issues (including `maxexcloo/ops`), Git, PRs and Atuin or Orca history (`orca search`, `orca reference`). Check `orca worktree ps` for an active owner first and coordinate with them via `orca orchestration` rather than taking over; resume verified unowned work in this session and verify its delivery.
 
-To pick up another host's work while it is down, run `atuin threads resume <id>` in the project's checkout (`atuin threads list` shows every host's sessions), then recreate its worktree from the pushed task branch. Work it hadn't pushed is unavailable until that host returns.
+To pick up another host's work while it is down, recreate its worktree from the pushed task branch (`atuin threads list` shows every host's sessions), then run `atuin threads resume <id>` inside that worktree. Work it hadn't pushed is unavailable until that host returns.
 
 Return safe checkouts to `main`, pull, push verified local commits on `main` and prune stale refs. Update or close issues and PRs resolved by merged work, and check that merged apply or deploy steps have run—`chezmoi status` and a read-only OpenTofu plan (`mise run plan`) in repos that have one—reporting any drift. Verify the final state and report removals, work finished and anything held, with its owner or blocker.

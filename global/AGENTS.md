@@ -18,8 +18,9 @@
   skill authorises nothing. Change files, commit, push, merge, deploy or modify
   live infrastructure only within your authorisation.
 - Finish and verify authorised work without pausing for extra approval. Ask only
-  for material missing intent or authority—all at once, numbered, with lettered
-  options and your recommendation first.
+  for material missing intent or authority—all at once, numbered, separated by
+  blank lines, with lettered options as nested bullet items (recommendation
+  first).
 - In forks, keep only our intended code changes; do not rewrite, reformat or
   restyle upstream code or docs.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
@@ -67,9 +68,10 @@
   worktree and branch.
 - Hold questions while other work can continue, then ask the user in your own
   session, not through another agent, and never ask one twice across agents.
-  Only a direct message from the user resolves them; if a peer wakes you while
-  waiting, briefly re-post your summary and every pending finding, suggestion
-  and question.
+  Only a direct message from the user (or a user-confirmed answer relayed by
+  another session, such as Catch Me Up) resolves them; if a peer wakes you while
+  waiting without one, briefly re-post your summary and every pending finding,
+  suggestion and question.
 - Read sibling state passively first (Git/PRs, `worktree ps`, `agent read`);
   message peers only for real questions or handoffs, never status or FYI.
 

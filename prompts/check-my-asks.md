@@ -2,7 +2,7 @@
 
 Scope: this repo if launched inside one, otherwise everything under `~/Projects`. Cover the last seven days unless I give another period.
 
-Read every message I wrote in that time, in every agent's sessions on both Mercury and the Mac (Atuin or `orca search`, skipping worker dispatches, automations and compaction summaries), including short replies, screenshots and requests made while an agent was busy with something else. List each separate ask, correction and "don't"; a later message replaces an earlier one it contradicts.
+Read every message I wrote in that time, in every agent's sessions on both Mercury and the Mac (Atuin or `orca search` per host via `--environment`, skipping worker dispatches, automations and compaction summaries), including short replies, screenshots and requests made while an agent was busy with something else. List each separate ask, correction and "don't"; a later message replaces an earlier one it contradicts.
 
 Check each against the real result (the live app, host or merged code), never an agent's claim that it was done. Mark it **Live**, **Merged, not live**, **In progress**, **Partly done**, **Missed** or **Dropped by me**. For a long list, have a separate agent verify it.
 
