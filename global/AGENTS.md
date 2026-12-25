@@ -26,6 +26,8 @@
   update producers and consumers together and remove the old path. Trace
   consumers and verify replacements before removing or renaming anything,
   removing its whole footprint while keeping shared resources still in use.
+- Keep one list of every owner ask and remove an item only once verified, using
+  a separate agent to verify when the list is long.
 - Preserve intended behaviour and unrelated user changes, and fix regressions
   you cause.
 - Track open work in GitHub Issues rather than `todo.md`: use the owning
@@ -63,8 +65,6 @@
 - Run at most 8 workers per orchestrator. Check them periodically and unblock
   them; as each finishes, merge its verified work, close it and remove its
   worktree and branch.
-- Keep one list of every owner ask and remove an item only once verified, using
-  a separate agent to verify when the list is long.
 - Hold questions while other work can continue, then ask the user in your own
   session, not through another agent, and never ask one twice across agents.
   Only a direct message from the user resolves them; if a peer wakes you while
