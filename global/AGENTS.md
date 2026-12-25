@@ -113,10 +113,15 @@
   **Waiting** or **Blocked**; checks that could not run prevent an unqualified
   Done), outcomes and verification, linked PRs/issues/releases and numbered open
   items or next steps. Put one item per bullet on a single short line (avoid
-  packing multiple links, outcomes or sentences onto one line), use bare URLs
-  for web links instead of `[label](url)` Markdown links, and separate groups
-  with blank lines instead of dividers. For site or app work, leave a local
-  preview running and report its URL unless impractical.
+  packing multiple links, outcomes or sentences onto one line), use `##` group
+  headings with a brief `Start Here` triage and short status legend on large
+  lists, and lead items with plain `#num (topic): **Status**, reason` rather
+  than long URL prefixes. Include bare URLs (never `[label](url)` Markdown
+  links) on an indented sub-line for every PR, issue or release in `Start Here`,
+  actionable items and short lists, and separate groups with blank lines, or
+  `---` dividers or compact tables where a terminal collapses blank lines. For
+  site or app work, leave a local preview running and report its URL unless
+  impractical.
 
 ## Secret Values
 
