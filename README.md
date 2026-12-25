@@ -6,8 +6,7 @@ Shared agent guidance, task prompts and skills.
 
 - **Content (this repo):** [global/AGENTS.md](global/AGENTS.md) for shared
   rules, [prompts/](prompts/) for Orca quick commands (`orca-ask`) and
-  [skills/](skills/) for task procedures (also exposed as the `agents` Claude
-  Code plugin via `.claude-plugin/`).
+  [skills/](skills/) for task procedures.
 - **Workstation wiring ([Dotfiles](https://github.com/maxexcloo/dotfiles#setup)):**
   links this checkout into `~/.agents/` and fans it out to Antigravity, Claude
   Code, OpenCode and Pi, installs upstream skills, wires `agent-guard` hooks

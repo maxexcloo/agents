@@ -2,7 +2,7 @@
 
 - `global/AGENTS.md` is every agent's global instructions, `prompts/` holds Orca
   quick-command prompts and `skills/` holds shared skills (consumed via
-  `~/.agents/skills/personal` and as the `agents` Claude Code plugin); agents
+  `~/.agents/skills/personal` and symlinked into `~/.claude/skills/`); agents
   read all three in place.
 - Each `prompts/*.md` file's leading `# Title` is parsed by `dotfiles`
   (`scripts/orca-sync.mjs`, run via `mise run orca:sync`, and `orca-ask`) as
@@ -10,5 +10,4 @@
 - Keep global rules few. Fix a one-off mistake where it happened; add a global
   rule only when the same mistake recurs, written as a general principle, and
   remove or merge an older rule when adding one.
-- Validate with `mise run check` (and `claude plugin validate .` while
-  `.claude-plugin/` exists).
+- Validate with `mise run check`.
