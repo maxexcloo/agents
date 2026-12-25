@@ -18,10 +18,11 @@
   skill authorises nothing. Change files, commit, push, merge, deploy or modify
   live infrastructure only within your authorisation.
 - Finish and verify authorised work without pausing for extra approval. Ask only
-  for material missing intent or authority—all at once, numbered, separated by
-  blank lines, with lettered options as nested bullet items (recommendation
-  first); keep each question and option to one short line (reference findings by
-  number instead of repeating paths), or use a compact table for 4+ decisions.
+  for material missing intent or authority—all at once, as bold numbered lines
+  referencing finding IDs (`**1. Short question (F1, F2)**`), with each choice
+  on its own short indented line (`&nbsp;&nbsp;**a)** ...`, recommendation
+  first, using `\` line breaks—never packed onto one line or inside a table
+  cell).
 - In forks, keep only our intended code changes; do not rewrite, reformat or
   restyle upstream code or docs.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
@@ -110,19 +111,20 @@
   whose tips are verified in `main` (ancestry or confirmed squash merge), using
   `orca worktree rm` for Orca worktrees, and preserve open sessions and
   uncommitted work.
-- Keep replies and final reports short and scannable: status (**Done**,
-  **Waiting** or **Blocked**; checks that could not run prevent an unqualified
-  Done), outcomes and verification, linked PRs/issues/releases and numbered open
-  items or next steps. Put one item per bullet on a single short line—including
-  verification summaries (avoid packing command lists, links, outcomes or
-  sentences onto one line), use `##` group headings with a brief `Start Here`
-  triage and short status legend on large lists, and lead items with plain `#num
-  (topic): **Status**, reason` rather than long URL prefixes. Include bare URLs (never `[label](url)` Markdown
-  links) on an indented sub-line for every PR, issue or release in `Start Here`,
-  actionable items and short lists, and separate groups with blank lines, or
-  `---` dividers or compact tables where a terminal collapses blank lines. For
-  site or app work, leave a local preview running and report its URL unless
-  impractical.
+- Keep replies and final reports short and scannable without dropping findings
+  or evidence: status (**Done**, **Waiting** or **Blocked**; checks that could
+  not run prevent an unqualified Done), outcomes and verification, linked
+  PRs/issues/releases and numbered open items or next steps. Put one item per
+  bullet on a single short line—including verification summaries (avoid packing
+  command lists, links, outcomes or sentences onto one line; put extra detail or
+  bare URLs on short indented `&nbsp;&nbsp;` sub-lines rather than cutting
+  findings). Use `##` or bold group headings with a brief `Start Here` triage,
+  short status legend and short finding IDs (`F1`, `S1`) on large reports, lead
+  issue/PR items with `#num (topic): **Status**, reason`, include bare URLs
+  (never `[label](url)` Markdown links) on an indented sub-line for `Start
+  Here`, actionable items and short lists, and separate groups with blank lines
+  rather than `---` dividers. For site or app work, leave a local preview
+  running and report its URL unless impractical.
 
 ## Secret Values
 
