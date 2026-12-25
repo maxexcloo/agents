@@ -20,7 +20,8 @@
 - Finish and verify authorised work without pausing for extra approval. Ask only
   for material missing intent or authority—all at once, numbered, separated by
   blank lines, with lettered options as nested bullet items (recommendation
-  first).
+  first); keep each question and option to one short line (reference findings by
+  number instead of repeating paths), or use a compact table for 4+ decisions.
 - In forks, keep only our intended code changes; do not rewrite, reformat or
   restyle upstream code or docs.
 - Do not keep legacy compatibility, aliases or migration shims unless asked;
@@ -112,11 +113,11 @@
 - Keep replies and final reports short and scannable: status (**Done**,
   **Waiting** or **Blocked**; checks that could not run prevent an unqualified
   Done), outcomes and verification, linked PRs/issues/releases and numbered open
-  items or next steps. Put one item per bullet on a single short line (avoid
-  packing multiple links, outcomes or sentences onto one line), use `##` group
-  headings with a brief `Start Here` triage and short status legend on large
-  lists, and lead items with plain `#num (topic): **Status**, reason` rather
-  than long URL prefixes. Include bare URLs (never `[label](url)` Markdown
+  items or next steps. Put one item per bullet on a single short line—including
+  verification summaries (avoid packing command lists, links, outcomes or
+  sentences onto one line), use `##` group headings with a brief `Start Here`
+  triage and short status legend on large lists, and lead items with plain `#num
+  (topic): **Status**, reason` rather than long URL prefixes. Include bare URLs (never `[label](url)` Markdown
   links) on an indented sub-line for every PR, issue or release in `Start Here`,
   actionable items and short lists, and separate groups with blank lines, or
   `---` dividers or compact tables where a terminal collapses blank lines. For
