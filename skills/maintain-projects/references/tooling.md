@@ -57,8 +57,8 @@
 - Pin release-less source to an immutable revision without checksums.
 - Use native and shared managers; add a local regex manager only for values
   they cannot update with the version (such as a required checksum). Group pins
-  that must move together, keep compatibility holds and release-age policies and
-  validate with `check:updates`.
+  that must move together, keep compatibility holds and validate with
+  `check:updates`.
 
 ## Tests & Dependencies
 
