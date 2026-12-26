@@ -2,7 +2,7 @@
 
 Scope: this repo if launched inside one, otherwise everything under `~/Projects`. Read only: change nothing and don't interrupt running agents.
 
-Find when I last wrote to an agent in this scope before this session (Atuin or `orca search` per host via `--environment`, my own messages only, skipping worker dispatches and automations), and cover everything since then, on both Mercury and the Mac. Use Git, PRs, releases, `orca worktree ps`, `agent read` and the `Loose Ends` issue in `maxexcloo/ops`; check what is live on the deployment itself, not from a merged PR.
+Find when I last wrote to an agent in this scope before this session (Atuin or `orca search` per host via `--environment`, my own messages only, skipping worker dispatches and automations), and cover everything since then, on both Mercury and the Mac. Use Git, PRs, releases, `orca worktree ps`, `agent read` and open issues in `maxexcloo/ops`; check what is live on the deployment itself, not from a merged PR.
 
 Report, one short line each, leaving out empty groups:
 

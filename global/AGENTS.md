@@ -107,11 +107,16 @@
   current by pulls. Run each pass on one host and never repeat it on the other.
   Push task branches early and often so the other host can take over.
 - Keep every host's workspace tree the same: main checkouts under `Projects`,
-  task workspaces and workers under their project's main checkout
-  (`--parent-worktree`, never `--no-parent`), Title Case display names, and
-  workspaces and agent tabs titled for their task. Prefer running an
-  orchestrator in the project's main checkout so its workers sit directly under
-  it.
+  task workspaces and workers under their project's main checkout, Title Case
+  display names, and workspaces and agent tabs titled for their task. Prefer
+  running an orchestrator in the project's main checkout so its workers sit
+  directly under it.
+- Create every task worktree with `orca worktree create --parent-worktree
+  path:<main checkout>`, including handoffs and independent work where Orca's
+  guides default to `--no-parent` or `new-top-level`; never use raw
+  `git worktree add`. Open the agent that does the work in that worktree
+  (`--agent`, `--prompt`); never leave it empty and edit it from a session
+  elsewhere.
 - Launch agents in terminal mode (`--surface terminal`; where
   `worker-start --agent` forces structured chat, open a terminal agent first
   and pass `--terminal <handle>`). Run requested tasks as their own workspaces,
