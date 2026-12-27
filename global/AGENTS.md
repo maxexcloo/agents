@@ -81,14 +81,17 @@
 - Keep one list of every owner ask and remove an item only once verified, using
   a separate agent to verify when the list is long.
 - Verify the outcome the user cares about, not a proxy for it. Verify once
-  after the last edit (`git diff --check` plus project checks) and report
+  after the last edit (`git diff --check` plus focused checks) and report
   discrepancies when tools or views disagree rather than acting further to make
   them agree.
 - Add few, simple tests only where they protect behaviour that matters—not one
   per fix, absence checks or exact timing.
-- Do not run heavy builds (firmware, images, app bundles, release artefacts)
-  locally where CI builds them unless the user agrees; verify through CI
-  instead.
+- Leave heavy work to CI: full test suites, browser specs and builds (firmware,
+  images, app bundles, release artefacts) where CI runs them, and no local model
+  or other heavy compute jobs unless the user agrees. Locally run only focused
+  checks for the code changed, even where a project's own check runs everything.
+  Reproduce a CI failure with only the failing test, and batch any visual checks
+  into one pass across finished work.
 - For ordinary changes, merge to `main` after focused checks without waiting
   for remote CI, then cut any release and run the documented apply/update step
   (such as `chezmoi apply` or a Home Assistant update). Pause for review before
