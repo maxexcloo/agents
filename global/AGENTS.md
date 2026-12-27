@@ -111,9 +111,9 @@
   Push task branches early and often so the other host can take over.
 - Keep every host's workspace tree the same: main checkouts under `Projects`,
   task workspaces and workers under their project's main checkout, Title Case
-  display names, and workspaces and agent tabs titled for their task. Prefer
-  running an orchestrator in the project's main checkout so its workers sit
-  directly under it.
+  display names, and workspaces and agent tabs titled for their task. Run an
+  orchestrator in its project's main checkout, never in a worktree of its own,
+  so its workers sit directly under it.
 - Create every task worktree with `orca worktree create --parent-worktree
   path:<main checkout>`, including handoffs and independent work where Orca's
   guides default to `--no-parent` or `new-top-level`; never use raw
