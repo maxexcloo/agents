@@ -10,6 +10,11 @@ MCP server first (it covers native triggers/helpers, templates, automation
 modes, `device_id`, backups and the generic rename workflow). This skill adds
 the audit workflow and local conventions.
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks, but report naming and
+visibility drift; "Nothing needs changing" is a good result.
+
 ## Inventory & Tools
 
 Discover current tool schemas, follow pagination and treat errors or partial

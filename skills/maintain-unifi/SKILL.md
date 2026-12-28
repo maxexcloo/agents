@@ -5,6 +5,11 @@ description: Audit or complete a requested UniFi Network maintenance pass coveri
 
 # Maintain UniFi
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks, but report naming drift;
+"Nothing needs changing" is a good result.
+
 ## Inventory
 
 - Discover the controller, site and current tool schemas. Change

@@ -5,6 +5,11 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
 
 # Maintain Systems
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks; "Nothing needs changing" is
+a good result.
+
 ## Inventory
 
 1. Current faults in services, storage, backups and sync jobs—separated from

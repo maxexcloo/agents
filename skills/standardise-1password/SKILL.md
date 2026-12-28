@@ -5,6 +5,11 @@ description: Audit or reconcile 1Password vault organisation, item naming, field
 
 # Standardise 1Password
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks, but report naming drift;
+"Nothing needs changing" is a good result.
+
 ## Discover
 
 - Use metadata only; check item-detail response schemas before reading them so

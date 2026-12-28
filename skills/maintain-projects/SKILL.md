@@ -15,6 +15,11 @@ For tiny or static repos with no open issues, PRs or recent CI failures, check
 content and links quickly and stop; do not add boilerplate README sections or
 churn working files for cosmetic tweaks.
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks; "Nothing needs changing" is
+a good result.
+
 ## Inventory
 
 1. Open issues and PRs (check existing PRs before duplicating a fix). Pass
@@ -32,6 +37,8 @@ churn working files for cosmetic tweaks.
 
 - Read only the tooling sections relevant to the project; keep a tool when its
   use is uncertain.
+- Flag needless complexity: legacy shims, hard-coded copies of values with a
+  real source of truth, and docs or comments that only narrate.
 - Patches and overrides must fail natively when upstream assumptions drift
   (such as `git apply`).
 - Do not vendor third-party code; consume it as a package or pinned dependency.
