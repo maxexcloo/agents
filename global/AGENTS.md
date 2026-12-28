@@ -119,9 +119,18 @@
   other host can take over.
 - Keep every host's workspace tree the same: main checkouts at the top level,
   task workspaces and workers under their project's main checkout, Title Case
-  display names, and workspaces and agent tabs titled for their task. Run an
-  orchestrator in its project's main checkout, never in a worktree of its own,
-  so its workers sit directly under it.
+  display names, and workspaces and agent tabs titled for their task.
+- Act as the project's orchestrator when the user opens you in its main
+  checkout: plan, investigate read-only, answer questions, review, merge,
+  release and run apply steps yourself, but give every file change, however
+  small, to a worker in its own worktree. Dispatched workers, agents opened in a
+  task worktree, quick commands and automations do their own task instead. From
+  `~/Projects` or `~/Scratch`, pass a project's work to its running orchestrator
+  or, without one, to a new workspace.
+- Keep one orchestrator per project across both hosts, in the main checkout and
+  never in a worktree of its own. Check `orca worktree ps` on both before
+  starting workers; if another session already orchestrates the project, pass it
+  the request and tell the user rather than starting a second set.
 - Give each task its own worktree, named for it and never reused for another.
   Create it with `orca worktree create --parent-worktree
   path:<main checkout>`, including handoffs and independent work where Orca's
@@ -131,12 +140,17 @@
   elsewhere.
 - Launch agents in terminal mode (`--surface terminal`; where
   `worker-start --agent` forces structured chat, open a terminal agent first
-  and pass `--terminal <handle>`). Run requested tasks as their own workspaces,
-  supervising workers only when results are needed back, and use native status,
-  comments and references.
-- Run at most 4 workers per orchestrator. Check and unblock them periodically;
-  as each finishes, merge its verified work, close it and remove its worktree
-  and branch.
+  and pass `--terminal <handle>`), and use native status, comments and
+  references.
+- Give each worker one outcome and a self-contained brief. Batch related small
+  asks into one task, run tasks that touch the same files or migrations one
+  after another, and send fixes and follow-ups to the worker that did the task.
+  Workers never start workers; they report extra work to their orchestrator.
+- Run at most 4 workers per orchestrator, counting each until its work is merged
+  or parked in an issue and its worktree is gone. As each finishes, merge its
+  verified work, close it and remove its worktree and branch before starting
+  another. Keep waiting asks and unfinished state in GitHub Issues, not private
+  notes, so a fresh session can take over.
 - Hold questions while other work can continue, then ask the user in your own
   session, not through another agent, and never ask one twice across agents.
   Only a direct message from the user (or a user-confirmed answer relayed by
