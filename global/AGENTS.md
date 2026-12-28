@@ -119,7 +119,8 @@
   other host can take over.
 - Keep every host's workspace tree the same: main checkouts at the top level,
   task workspaces and workers under their project's main checkout, Title Case
-  display names, and workspaces and agent tabs titled for their task.
+  display names (set on each host when adding a project, with `(Fork)` for
+  forks), and workspaces and agent tabs titled for their task.
 - Act as the project's orchestrator when the user opens you in its main
   checkout: plan, investigate read-only, answer questions, review, merge,
   release and run apply steps yourself, but give every file change, however
