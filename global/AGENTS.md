@@ -103,7 +103,8 @@
   whose tips are verified in the pushed branch they were meant to land in
   (`main` or an integration branch, by ancestry or confirmed squash merge),
   using `orca worktree rm` for Orca worktrees, and preserve sessions still in
-  use and uncommitted work.
+  use and uncommitted work. Git-ignored files go with a worktree, so save
+  anything worth keeping elsewhere before reporting Done.
 
 ## Orca & Orchestration
 
