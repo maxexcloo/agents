@@ -62,6 +62,7 @@ churn working files for cosmetic tweaks.
 
 ## Fix & Verify
 
+- Report applied fixes separately from suggestions.
 - Reproduce failures with the real producer payload and consumer path; use a
   clean build when caches could hide missing dependencies.
 - When checks use shared configuration or Actions, verify against the revision

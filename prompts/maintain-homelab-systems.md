@@ -1,7 +1,5 @@
 # Maintain Homelab
 
-Use maintain-systems with the homelab repository's inventory, using the current homelab checkout or ~/Projects/homelab. Check live hosts, services, backup results and freshness.
+Use `maintain-systems` with the current homelab checkout or `~/Projects/homelab`, then `maintain-unifi` on the connected controller, confirming the site and checking repository-managed settings against that checkout.
 
-Check every host for pending updates without installing them—including Mars (wake it through Home Assistant and include the extra Mars software listed in `homelab/AGENTS.md`), staged host images, Home Assistant's update entities, Talos, Kubernetes, TrueNAS and its apps, UniFi, TRMNL panel firmware (`mise run upload --check` in ~/Projects/trmnl-builds) and open Renovate updates. List every one in its own "Updates" section, installed → available, or say there are none and name anything not checked.
-
-Then use maintain-unifi on the connected controller, confirm the site and check repository-managed settings against their owner in the same homelab checkout.
+Check everything in the pending-updates inventory in `homelab/AGENTS.md` without installing anything, and report the results in their own "Updates" section.

@@ -15,12 +15,12 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
    not just whether the job exists.
 4. Kubernetes: node and workload health, and Flux sources and reconciliations
    that are failing, suspended or behind `main`.
-5. Pending updates, reported without installing: compare what is running with
-   the latest upstream release, as updaters and Renovate can lag or disagree.
-   Include software outside the main package manager, such as AppImages,
-   Flatpaks, side-loaded binaries, game launchers and mods, distrobox packages,
-   containers and firmware. Search shell history and past agent sessions for
-   manual installs the inventory misses, and wake sleeping hosts to check them.
+5. Pending updates, without installing: check everything in the repository's
+   inventory, including software outside the main package manager and sleeping
+   hosts (wake them). Compare what is running with the latest upstream release,
+   as updaters and Renovate can lag, and search shell and session history for
+   manual installs the inventory misses. List each as installed → available, or say
+   there are none, and name anything not checked.
 6. Requested updates: read release notes for migrations and restarts first.
 
 ## Fix & Verify

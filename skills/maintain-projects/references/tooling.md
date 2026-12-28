@@ -9,9 +9,11 @@
 
 ## Containers
 
-- Start Dockerfiles with `# syntax=docker/dockerfile:1` and take OCI labels from
-  `docker/metadata-action`.
-- Add `.dockerignore` only where context size or cache busting matters.
+- Take OCI labels from `docker/metadata-action`.
+- Gate image publishing by building with `load`, smoke-testing and pushing from
+  builder cache (no candidate tags, no image vulnerability scan).
+- Cross-compile multi-arch images with `--platform=$BUILDPLATFORM` or native
+  runners, not QEMU.
 
 ## GitHub Actions
 
@@ -22,12 +24,7 @@
   checkout.
 - Prefer always building or `paths-ignore` over custom change detection; split
   or shard suites only when they exceed a few minutes.
-- Gate image publishing by building with `load`, smoke-testing and pushing from
-  builder cache (no candidate tags, no image vulnerability scan). Cross-compile
-  multi-arch images with `--platform=$BUILDPLATFORM` or native runners, not
-  QEMU.
-- Add caches only when they measurably shorten runs. Skip CodeQL default setup
-  and other non-gating per-push scanners unless requested.
+- Add caches only when they measurably shorten runs.
 
 ## Hk
 
@@ -45,8 +42,6 @@
 
 - Inherit global Mise tools and tasks; declare only project-specific tools,
   overriding a global tool only for real compatibility (`system` preferred).
-- Use Oxfmt defaults unless a real need (like ignoring generated files)
-  requires config.
 - Use a small task vocabulary (`check`, `fmt`, `setup`), adding tasks only when
   shared tasks do not cover them.
 
