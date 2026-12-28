@@ -111,7 +111,7 @@
   something only it has or Mercury is unavailable. Run each pass on one host
   and never repeat it on the other. Push task branches early and often so the
   other host can take over.
-- Keep every host's workspace tree the same: main checkouts under `Projects`,
+- Keep every host's workspace tree the same: main checkouts at the top level,
   task workspaces and workers under their project's main checkout, Title Case
   display names, and workspaces and agent tabs titled for their task. Run an
   orchestrator in its project's main checkout, never in a worktree of its own,
