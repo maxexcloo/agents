@@ -100,21 +100,24 @@
 - Group related maintenance fixes in one reviewable PR with small commits.
   Commit as the user, without AI co-author or attribution trailers.
 - Return checkouts to `main` after delivery. Remove only branches and worktrees
-  whose tips are verified in `main` (ancestry or confirmed squash merge), using
-  `orca worktree rm` for Orca worktrees, and preserve open sessions and
-  uncommitted work.
+  whose tips are verified in the pushed branch they were meant to land in
+  (`main` or an integration branch, by ancestry or confirmed squash merge),
+  using `orca worktree rm` for Orca worktrees, and preserve sessions still in
+  use and uncommitted work.
 
 ## Orca & Orchestration
 
-- Mercury is the primary host for agent work; the Mac is a fallback kept
-  current by pulls. Run each pass on one host and never repeat it on the other.
-  Push task branches early and often so the other host can take over.
+- Run agent work on Mercury by default and on the Mac when a task needs
+  something only it has or Mercury is unavailable. Run each pass on one host
+  and never repeat it on the other. Push task branches early and often so the
+  other host can take over.
 - Keep every host's workspace tree the same: main checkouts under `Projects`,
   task workspaces and workers under their project's main checkout, Title Case
   display names, and workspaces and agent tabs titled for their task. Run an
   orchestrator in its project's main checkout, never in a worktree of its own,
   so its workers sit directly under it.
-- Create every task worktree with `orca worktree create --parent-worktree
+- Give each task its own worktree, named for it and never reused for another.
+  Create it with `orca worktree create --parent-worktree
   path:<main checkout>`, including handoffs and independent work where Orca's
   guides default to `--no-parent` or `new-top-level`; never use raw
   `git worktree add`. Open the agent that does the work in that worktree
