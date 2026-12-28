@@ -10,22 +10,23 @@ MCP server first (it covers native triggers/helpers, templates, automation
 modes, `device_id`, backups and the generic rename workflow). This skill adds
 the audit workflow and local conventions.
 
+Check open issues in the owning repository and `maxexcloo/ops` first. Lead with
+broken or risky findings, with evidence and impact, and keep applied fixes
+distinct from suggestions. Skip stylistic nitpicks, but report naming and
+visibility drift; "Nothing needs changing" is a good result.
+
 ## Inventory & Tools
 
-Discover current tool schemas, follow `has_more`/`next_offset` pagination and
-treat errors or partial results as gaps. Entity search alone misses stored
-helpers, devices and consumers.
+Discover current tool schemas, follow pagination and treat errors or partial
+results as gaps. Entity search alone misses stored helpers, devices and
+consumers.
 
 - Collect devices, entities, areas, floors, categories, labels, dashboards and
-  integrations, including `created_at` and `modified_at` timestamps to spot
-  newly added or recently changed items.
-- Collect helpers via `ha_config_list_helpers(helper_type="all", limit=200)`
-  where supported, otherwise query storage and config-entry helpers separately.
-- Check Repairs via `ha_get_system_health(include="repairs")` before and after
-  changes; check config via `include="config_check"` after config edits.
-- Key tools: `ha_get_device`, `ha_config_get_dashboard(query=...)`,
-  `ha_get_automation_traces`, `ha_get_history`, `ha_get_state`,
-  `ha_get_entity`, `ha_search` and `ha_set_entity`.
+  integrations, including created and modified timestamps to spot newly added
+  or recently changed items.
+- Collect both storage and config-entry helpers.
+- Check Repairs before and after changes, and run a config check after config
+  edits.
 
 ## Audit Focus
 
@@ -54,26 +55,30 @@ Bloat:
    release notes for core, apps, integrations, HACS, blueprints and firmware;
    note required reloads and affected automations. ESPHome firmware follows
    `esphome/AGENTS.md`.
-4. **Organisation & Bloat:** run a full device and entity registry pass for
-   generated-dashboard visibility (`entity_category`, `hidden_by`,
-   `disabled_by`, `unavailable`/`unknown` state, device association and
-   effective area), newly added or modified entities showing unexpectedly,
-   sibling device inconsistencies (entities enabled, hidden or named
-   differently across the same integration or model), local friendly-name and
-   Title Case conventions, area/floor assignments that dashboards or targeting
-   rely on, oversized, near-empty or split categories and labels where the home
-   uses them, inconsistent hiding/icons, voice exposure (check directly—registry
-   metadata does not show it), unused/duplicate entities or stale disabled
-   automations, and orphaned or accumulating devices (deletion candidates, not
-   auto-safe). Do not rename entity IDs for looks, though flag entity IDs that
-   break sibling prefix conventions; if the home regenerates entity IDs, read
-   expected IDs via `config/entity_registry/get_automatic_entity_ids` and fix
-   integration-side source names instead.
+4. **Organisation & Bloat:** run a full device and entity registry pass,
+   covering:
+   - **Visibility:** what generated dashboards show, from `entity_category`,
+     `hidden_by`, `disabled_by`, `unavailable`/`unknown` state, device and
+     effective area; new or modified entities showing unexpectedly;
+     inconsistent hiding or icons.
+   - **Siblings:** entities enabled, hidden or named differently across the
+     same integration or model.
+   - **Naming:** local friendly-name and Title Case conventions. Do not rename
+     entity IDs for looks, but flag those that break sibling prefixes. If the
+     home regenerates entity IDs, read expected IDs via
+     `config/entity_registry/get_automatic_entity_ids` and fix
+     integration-side source names instead.
+   - **Grouping:** area and floor assignments that dashboards or targeting rely
+     on, and oversized, near-empty or split categories and labels where the
+     home uses them.
+   - **Voice exposure:** check directly; registry metadata does not show it.
+   - **Leftovers:** unused or duplicate entities, stale disabled automations
+     and orphaned or accumulating devices (deletion candidates, not auto-safe).
 
 ## Changes & Verification
 
-- Fetch current config and pass `config_hash` where supported; registry edits
-  have no hash, so save the inverse and edit narrowly.
+- Fetch current config and use the tool's conflict check where supported;
+  registry edits have none, so save the inverse and edit narrowly.
 - Before deleting or renaming, trace internal consumers (including area sensor
   registry settings, scenes, helpers and dashboards) and consider external
   consumers (voice, manual use, history).

@@ -1,0 +1,22 @@
+[tasks.check]
+depends = ["check:base", "check:budget"]
+
+[tasks."check:budget"]
+description = "Check Global Rules Word Budget & Prompt Titles"
+run = '''
+set -eu
+words=$(($(wc -w < global/AGENTS.md)))
+echo "global/AGENTS.md: $words of 500 words"
+status=0
+if [ "$words" -gt 500 ]; then
+  echo "global/AGENTS.md is over its word budget" >&2
+  status=1
+fi
+for prompt in prompts/*.md; do
+  case "$(head -n 1 "$prompt")" in
+    "# "?*) ;;
+    *) echo "$prompt must start with a # Title line" >&2; status=1 ;;
+  esac
+done
+exit "$status"
+'''

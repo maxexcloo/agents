@@ -14,8 +14,8 @@ Follow Home Assistant developer docs and release notes for the pinned version.
 - Pass `config_entry=entry` to `DataUpdateCoordinator`.
 - Derive config entry, device and entity unique IDs from stable source
   identifiers (never display names, changeable hosts or list positions); share
-  a helper where multiple entities share the scheme. Changing an ID requires a
-  registry migration in code.
+  a helper where multiple entities share the scheme. Changing an ID or config
+  entry schema requires a migration in code.
 
 ## Config Flows
 
