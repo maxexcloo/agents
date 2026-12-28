@@ -12,17 +12,17 @@
   arguments or shell tracing), and scan only with redaction (`gitleaks --redact`).
 - In Apple Notes, read or change only notes in the iCloud `Notes` folder; never
   open, search or list notes in any other folder.
-- Use Orca's browser or `agent-browser` for browser checks; never install
-  Playwright or other browsers, and never open the user's desktop browser
-  without asking.
+- Use Orca's browser or `agent-browser` for browser checks and never install
+  Playwright or other browsers. Never open the user's desktop browser or install
+  tools globally without asking; run one-off tools with `mise x` or `uvx`.
 
 ## Replies & Questions
 
 - Keep replies concise without dropping findings, evidence or verification
   gaps. State the status (**Done**, **Waiting** or **Blocked**; skipped checks
   prevent an unqualified Done), outcomes, what was checked and not exercised,
-  and any open items or next steps. For site or app work, leave a local preview
-  running and report its URL unless impractical.
+  and any open items or next steps. For site or app work, leave one local
+  preview running and report its URL unless impractical.
 - Finish and verify authorised work without pausing for extra approval. Ask
   only for material missing intent or authority—all at once, with your
   recommendation first, using your native formatting or question tools.
@@ -92,6 +92,11 @@
   checks for the code changed, even where a project's own check runs everything.
   Reproduce a CI failure with only the failing test, and batch any visual checks
   into one pass across finished work.
+- Keep a task's temporary files in one `mktemp -d` folder, never loose in
+  `/tmp`, `~/.cache`, `~/.local/share` or `~/Scratch`, and delete it before
+  reporting Done. When testing, reuse one running copy of each app, simulator,
+  browser session or preview server per task, and stop those you started when
+  finished, except the one preview left for the user.
 - For ordinary changes, merge to `main` after focused checks without waiting
   for remote CI, then cut any release and run the documented apply/update step
   (such as `chezmoi apply` or a Home Assistant update). Pause for review before
@@ -129,7 +134,7 @@
   and pass `--terminal <handle>`). Run requested tasks as their own workspaces,
   supervising workers only when results are needed back, and use native status,
   comments and references.
-- Run at most 8 workers per orchestrator. Check and unblock them periodically;
+- Run at most 4 workers per orchestrator. Check and unblock them periodically;
   as each finishes, merge its verified work, close it and remove its worktree
   and branch.
 - Hold questions while other work can continue, then ask the user in your own
