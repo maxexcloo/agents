@@ -19,8 +19,8 @@ description: Audit or complete a requested maintenance pass for live hosts, serv
    inventory, including software outside the main package manager and sleeping
    hosts (wake them). Compare what is running with the latest upstream release,
    as updaters and Renovate can lag, and search shell and session history for
-   manual installs the inventory misses. List each as installed → available, or say
-   there are none, and name anything not checked.
+   manual installs the inventory misses. List each as installed → available, or
+   say there are none, and name anything not checked.
 6. Requested updates: read release notes for migrations and restarts first.
 
 ## Fix & Verify

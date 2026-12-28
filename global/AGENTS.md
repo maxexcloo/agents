@@ -61,8 +61,8 @@
 ## Audits & Reviews
 
 - Lead with what is broken or risky, with evidence and impact, then list minor
-  findings briefly. Mark uncertain findings as questions; "Nothing needs
-  changing" is a good result.
+  findings briefly, keeping applied fixes distinct from suggestions. Mark
+  uncertain findings as questions; "Nothing needs changing" is a good result.
 - Check open issues in the owning repository and `maxexcloo/ops` first; do not
   re-flag tracked findings or reopen settled choices.
 - Skip hypotheticals, optional hardening and code style nitpicks, but do report
@@ -87,14 +87,19 @@
 - Group related maintenance fixes in one PR with small commits. Commit as the
   user, without AI co-author or attribution trailers.
 - Return checkouts to `main` after delivery. Remove only branches and worktrees
-  verified as landed, never uncommitted work or sessions still in use.
+  whose tips are verified in the pushed branch they were meant to land in, never
+  uncommitted work or sessions still in use. Save git-ignored files worth
+  keeping first.
 
 ## Orca & Orchestration
 
 - Run agent work on Mercury by default, and on the Mac only when a task needs it
   or Mercury is unavailable. Push task branches early.
-- Keep one orchestrator per project across both hosts, in its main checkout. It
-  gives multi-file or parallel work to workers in their own worktrees; make
-  trivial or single-file edits directly.
-- Load `orca-workflow` before creating worktrees, starting workers or
-  coordinating across sessions.
+- When the user opens you in a project's main checkout, act as its only
+  orchestrator across both hosts: make trivial edits directly and give other
+  changes to workers in their own worktrees.
+- Dispatched workers, agents opened in a task worktree, quick commands and
+  automations do their own task instead. Workers never start workers; they
+  report extra work to their orchestrator.
+- Load `orca-workflow` before creating or removing worktrees, starting workers
+  or coordinating across sessions.

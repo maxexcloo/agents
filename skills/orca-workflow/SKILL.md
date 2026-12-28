@@ -10,13 +10,8 @@ these conventions win.
 
 ## Roles
 
-- When the user opens you in a project's main checkout, you are its
-  orchestrator: plan, investigate, answer questions, review, merge, release and
-  run apply steps yourself. Make trivial or single-file edits directly and give
-  other changes to workers.
-- Dispatched workers, agents opened in a task worktree, quick commands and
-  automations do their own task instead. Workers never start workers;
-  they report extra work to their orchestrator.
+- As orchestrator, plan, investigate, answer questions, review, merge, release
+  and run apply steps yourself.
 - Check `orca worktree ps` on both hosts before starting workers. If another
   session already orchestrates the project, pass it the request and tell the
   user.
@@ -29,14 +24,19 @@ these conventions win.
   workspaces and workers under their project's main checkout.
 - Use Title Case display names, set on each host when adding a project, with
   `(Fork)` for forks. Title workspaces and agent tabs for their task.
-- Give each task its own worktree, named for it and never reused. Create it with
-  `orca worktree create --parent-worktree path:<main checkout>`, even where
-  Orca's guides default to `--no-parent` or `new-top-level`; never use raw
-  `git worktree add`.
-- Open the agent that does the work in that worktree (`--agent`, `--prompt`);
-  never leave it empty and edit it from elsewhere.
-- Launch agents with `--surface terminal`. Where `worker-start --agent` forces
-  structured chat, open a terminal agent first and pass `--terminal <handle>`.
+- Except for trivial edits, give each task its own worktree, named for it and
+  never reused. Create it with `orca worktree create --parent-worktree
+  path:<main checkout>`, even where Orca's guides default to `--no-parent` or
+  `new-top-level`; never use raw `git worktree add`.
+- Run the agent that does the work inside that worktree; never edit it from
+  elsewhere.
+- Launch agents with `--surface terminal`. For supervised workers:
+  - **Local:** where `worker-start --agent` forces chat, create a terminal agent
+    without `--prompt`, setting `--model` and `--effort` at launch, and pass
+    `--terminal <handle>`.
+  - **Remote (`worker-start --on <server>`):** create the worktree without
+    `--agent`, then pass `--worktree <selector> --agent <id>`. `--on` rejects
+    `--terminal` and follows that host's terminal preference.
 
 ## Workers
 
@@ -52,7 +52,7 @@ these conventions win.
 ## Peers & Questions
 
 - Read sibling state passively first (Git, PRs, `orca worktree ps`,
-  `agent read`); message peers only for real questions or handoffs, never
+  `orca agent read`); message peers only for real questions or handoffs, never
   status or FYI.
 - Hold questions while other work can continue, then ask the user in your own
   session, never twice across agents. Only a direct message from the user, or a
@@ -62,8 +62,10 @@ these conventions win.
 
 ## Session History
 
-- Search every agent's sessions on both Mercury and the Mac with Atuin or
-  `orca search` (per host via `--environment`).
+- Search every agent's sessions on both Mercury and the Mac with Atuin, which
+  covers both hosts, or `orca search` (per host via `--environment`). Mercury
+  has no saved environment for the Mac, so use Atuin from there and report the
+  Mac's Orca state as a gap when unreachable.
 - For what the user asked, count only their own messages, skipping worker
   dispatches, automations and compaction summaries.
 
@@ -77,8 +79,13 @@ these conventions win.
 
 ## Clean Up
 
+After normal task delivery, remove only your own task's worktree and branch. Run
+the steps below only for an explicitly requested clean-up pass, and only within
+its scope.
+
 1. Run `orca workspace cleanup preview`, then `orca workspace cleanup run`,
-   where available.
+   where available. Skip both when scoped to a single repository, as they cover
+   the whole host.
 2. Remove remaining inactive, clean worktrees (`orca worktree rm`) and branches
    whose tips are verified in the pushed branch they were meant to land in, by
    ancestry or confirmed squash merge. Save git-ignored files worth keeping
@@ -88,10 +95,11 @@ these conventions win.
 3. Clear duplicate or stale Orca projects and host setups, and fix parents,
    display names and tab titles that break the conventions above.
 4. For unfinished work, recover its scope, decisions and authorised next steps
-   from GitHub Issues (including `maxexcloo/ops`), Git, PRs and session history
-   (`orca reference`). Coordinate with an active owner rather than taking over;
-   resume verified unowned work with an agent opened in its worktree and verify
-   its delivery.
+   from GitHub Issues (including `maxexcloo/ops`), Git, PRs and session history.
+   Find the workspaces and agents linked to a PR or issue with
+   `orca reference find <url>`. Coordinate with an active owner rather than
+   taking over; resume verified unowned work with an agent opened in its
+   worktree and verify its delivery.
 5. Return safe checkouts to `main`, pull, push verified local commits on `main`
    and prune stale refs.
 6. Update or close issues and PRs resolved by merged work. Check that merged
