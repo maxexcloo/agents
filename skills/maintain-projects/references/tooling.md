@@ -14,6 +14,9 @@
   builder cache (no candidate tags, no image vulnerability scan).
 - Cross-compile multi-arch images with `--platform=$BUILDPLATFORM` or native
   runners, not QEMU.
+- Publish personal apps with
+  `maxexcloo/dotfiles/.github/actions/publish-image@main` and deploy them to
+  Kubelab with `maxexcloo/dotfiles/.github/actions/deploy-kubelab@main`.
 
 ## GitHub Actions
 
