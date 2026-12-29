@@ -57,7 +57,8 @@
   branches early.
 - Keep one orchestrator per project, in its main checkout: it makes trivial
   edits directly and gives other work to workers in worktrees.
-- Dispatched workers, task-worktree agents, quick commands and automations do
-  their own task; workers never start workers.
+- Dispatched workers, task-worktree agents, automations and quick commands
+  (unless their prompt authorises worker dispatch) do their own task; workers
+  never start workers.
 - Load `orca-workflow` before creating or removing worktrees, starting workers
   or coordinating across sessions.

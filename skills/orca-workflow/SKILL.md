@@ -1,6 +1,6 @@
 ---
 name: orca-workflow
-description: Apply the owner's Orca conventions when orchestrating a project, creating or cleaning up worktrees, starting workers, managing Orca workspaces, coordinating across sessions or hosts, or searching past agent sessions. Exclude Orca command syntax (use orca-cli), worker messaging mechanics (use orchestration) and dispatched workers doing their own task.
+description: Apply the owner's Orca conventions when orchestrating a project, creating worktrees, starting workers, managing Orca workspaces, coordinating across sessions or hosts, or searching past agent sessions. Exclude Orca command syntax (use orca-cli), worker messaging mechanics (use orchestration) and dispatched workers doing their own task.
 ---
 
 # Orca Workflow
@@ -77,32 +77,3 @@ these conventions win.
   pushed task branch, find the session with `atuin threads list` (it covers
   every host) and run `atuin threads resume <id>` inside that worktree. Unpushed
   work is unavailable until that host returns.
-
-## Clean Up
-
-After normal task delivery, remove only your own task's worktree and branch. Run
-the steps below only for an explicitly requested clean-up pass, and only within
-its scope.
-
-1. Run `orca workspace cleanup preview`, then `orca workspace cleanup run`,
-   where available. Skip both when scoped to a single repository, as they cover
-   the whole host.
-2. Remove remaining inactive, clean worktrees (`orca worktree rm`) and branches
-   whose tips are verified in the pushed branch they were meant to land in, by
-   ancestry or confirmed squash merge. Save git-ignored files worth keeping
-   first, as they go with the worktree. Preserve sessions in use, uncommitted
-   work, unrelated stashes, Renovate PRs and anything whose ownership is
-   unclear. If Orca state is unavailable, continue with Git checks only.
-3. Clear duplicate or stale Orca projects and host setups, and fix parents,
-   display names and tab titles that break the conventions above.
-4. For unfinished work, recover its scope, decisions and authorised next steps
-   from GitHub Issues (including `maxexcloo/ops`), Git, PRs and session history.
-   Find the workspaces and agents linked to a PR or issue with
-   `orca reference find <url>`. Coordinate with an active owner rather than
-   taking over; resume verified unowned work with an agent opened in its
-   worktree and verify its delivery.
-5. Return safe checkouts to `main`, pull, push verified local commits on `main`
-   and prune stale refs.
-6. Update or close issues and PRs resolved by merged work. Check that merged
-   apply or deploy steps have run with `chezmoi status` and, in repositories
-   that have one, a read-only OpenTofu plan (`mise run plan`); report drift.

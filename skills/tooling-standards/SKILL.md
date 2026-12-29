@@ -1,3 +1,8 @@
+---
+name: tooling-standards
+description: Apply the owner's repository tooling standards when configuring or changing Mise tasks, Hk hooks, GitHub Actions, containers, Renovate, ignore rules, service addresses, tests or version pinning. Exclude Home Assistant integration or personal app scaffolding where their own skills already cover the conventions.
+---
+
 # Tooling Standards
 
 ## Addresses
