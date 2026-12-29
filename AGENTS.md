@@ -7,6 +7,8 @@
 - Each `prompts/*.md` file's leading `# Title` is parsed by `dotfiles`
   (`scripts/orca-sync.mjs`, run via `mise run orca:sync`, and `orca-ask`) as
   the Orca quick-command label; keep a `# Title` first line on every prompt.
+- Keep an even number of prompts to fill Orca's two-column quick-command grid;
+  `mise run check` fails on an odd count.
 - Keep global rules few: `mise run check` fails when `global/AGENTS.md` exceeds
   500 words. Fix a one-off mistake where it happened; add a global rule only
   when the same mistake recurs, written as a general principle, and remove or

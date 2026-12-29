@@ -2,7 +2,7 @@
 depends = ["check:base", "check:budget"]
 
 [tasks."check:budget"]
-description = "Check Global Rules Word Budget & Prompt Titles"
+description = "Check Global Rules Word Budget, Prompt Titles & Even Prompt Count"
 run = '''
 set -eu
 words=$(($(wc -w < global/AGENTS.md)))
@@ -18,5 +18,11 @@ for prompt in prompts/*.md; do
     *) echo "$prompt must start with a # Title line" >&2; status=1 ;;
   esac
 done
+set -- prompts/*.md
+echo "prompts: $# quick commands"
+if [ $(($# % 2)) -ne 0 ]; then
+  echo "prompts/ must hold an even number of quick commands for Orca's two-column grid" >&2
+  status=1
+fi
 exit "$status"
 '''
