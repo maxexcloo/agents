@@ -58,7 +58,8 @@ these conventions win.
   session, never twice across agents. Only a direct message from the user, or a
   user-confirmed answer relayed by another session, resolves them.
 - If a peer wakes you while you wait on the user, briefly re-post your summary
-  and every pending finding, suggestion and question.
+  and every pending finding, suggestion and question, keeping their numbers and
+  letters.
 
 ## Session History
 

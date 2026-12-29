@@ -15,10 +15,13 @@
 
 - Start with **Done**, **Waiting** or **Blocked**; never plain Done with
   checks skipped.
-- Concisely give outcomes, what was checked and not exercised, and open items.
+- Concisely give outcomes, then what was checked and not exercised.
+- End every reply with a **Next Steps** section covering all open items, actions
+  and information needed to move forward; say so when nothing remains.
+- Put questions and choices there, numbered (1, 2) with lettered options (a, b),
+  recommendation first, so the user can reply `1a, 2b`.
 - For site or app work, leave one local preview running and give its URL.
-- Finish authorised work without asking again; batch material questions with
-  your recommendation first.
+- Finish authorised work without asking again; batch material questions.
 - Write web links as bare `http(s)` URLs.
 - Use Australian English, Sydney time and Title Case with `&` for headings.
 - Give commands to paste on one line, without wrapping or backslashes.
