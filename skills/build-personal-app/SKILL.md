@@ -26,9 +26,13 @@ from whichever is closest in stack and size.
 - Extend `github>maxexcloo/dotfiles//renovate/default.json5` in `renovate.json5`.
 - Serve `/health` (or `/api/ping`) without auth, and run as non-root with a
   read-only root filesystem, writing only to mounted paths.
-- In CI, set up tools with `maxexcloo/dotfiles/.github/actions/mise@main` and run
-  `mise run check`. Build with `docker build --load`, then smoke-test the health
-  endpoint and main page under `docker run --cap-drop=ALL --read-only`.
+- In CI, run `mise run check` by calling
+  `maxexcloo/dotfiles/.github/workflows/reusable-check.yaml@main`. When the job
+  needs extra setup or caching, use
+  `maxexcloo/dotfiles/.github/actions/mise@main` directly. List only extra
+  `tools`; both include `arbitre`, `node` and `oxfmt`.
+- Build with `docker build --load`, then smoke-test the health endpoint and main
+  page under `docker run --cap-drop=ALL --read-only`.
 - On `main` only, publish with
   `maxexcloo/dotfiles/.github/actions/publish-image@main`, then deploy with
   `maxexcloo/dotfiles/.github/actions/deploy-kubelab@main` and the
