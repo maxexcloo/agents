@@ -31,8 +31,9 @@ these conventions win.
 - Run the agent that does the work inside that worktree; never edit it from
   elsewhere.
 - Launch agents as chats with `--surface chat`. For supervised workers:
-  - `worker-start` has no `--surface`: pass `--agent <id>`, never the handle of
-    an agent started in a terminal, and check the receipt says chat.
+  - **Local:** `worker-start --agent` follows the host's Chat | CLI preference,
+    so create a chat agent without `--prompt`, setting `--model` and `--effort`
+    at launch, and pass its `outcome.handle` as `--terminal <handle>`.
   - **Remote (`worker-start --on <server>`):** create the worktree without
     `--agent`, then pass `--worktree <selector> --agent <id>`. It follows that
     host's Chat | CLI preference.
