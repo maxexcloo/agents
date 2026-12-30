@@ -1,8 +1,8 @@
 [tasks.check]
-depends = ["check:base", "check:budget"]
+depends = ["check:base", "check:guidance"]
 
-[tasks."check:budget"]
-description = "Check Global Rules Word Budget, Prompt Titles & Even Prompt Count"
+[tasks."check:guidance"]
+description = "Check Global Rules Word Budget, Prompts & Skill Frontmatter"
 run = '''
 set -eu
 words=$(($(wc -w < global/AGENTS.md)))
@@ -24,5 +24,25 @@ if [ $(($# % 2)) -ne 0 ]; then
   echo "prompts/ must hold an even number of quick commands for Orca's two-column grid" >&2
   status=1
 fi
+for skill in skills/*/SKILL.md; do
+  directory=$(basename "$(dirname "$skill")")
+  # Print a top-level frontmatter field, or nothing without a closed block.
+  field() {
+    awk -v key="$1:" '
+      NR == 1 && $0 != "---" { exit }
+      NR > 1 && $0 == "---" { print value; exit }
+      index($0, key) == 1 { value = substr($0, length(key) + 1); gsub(/^[ \t]+|[ \t]+$/, "", value) }
+    ' "$skill"
+  }
+  name=$(field name)
+  if [ "$name" != "$directory" ]; then
+    echo "$skill frontmatter name '$name' must match its directory '$directory'" >&2
+    status=1
+  fi
+  if [ -z "$(field description)" ]; then
+    echo "$skill frontmatter must have a description" >&2
+    status=1
+  fi
+done
 exit "$status"
 '''
