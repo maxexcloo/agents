@@ -21,8 +21,8 @@ from whichever is closest in stack and size.
 
 ## Application Repository
 
-- Use Mise tasks, `hk.pkl` and an `AGENTS.md` of at most 400 words covering
-  scope, layout, invariants and verification.
+- Use Mise tasks, `hk.pkl` and an `AGENTS.md` covering scope, layout, invariants
+  and verification.
 - Extend `github>maxexcloo/dotfiles//renovate/default.json5` in `renovate.json5`.
 - Serve `/health` (or `/api/ping`) without auth, and run as non-root with a
   read-only root filesystem, writing only to mounted paths.
