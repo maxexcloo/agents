@@ -4,15 +4,13 @@ Scope: the current homelab checkout or `~/Projects/homelab`, then the connected 
 
 Check open issues in the owning repository and `maxexcloo/ops` first. Lead with broken or risky findings, with evidence and impact, and keep applied fixes distinct from suggestions. Skip stylistic nitpicks, but report UniFi naming drift; "Nothing needs changing" is a good result.
 
-Check everything in the pending-updates inventory in `homelab/AGENTS.md` without installing anything, and report the results in their own "Updates" section.
-
 ## Systems Inventory
 
 1. Current faults in services, storage, backups and sync jobs—separated from historical errors and hosts expected to be offline.
 2. Host health: disk and pool capacity, failed units, out-of-memory kills, unexpected restarts, pending reboots and certificates close to expiry.
 3. Backups: age of the last successful run for each job against its schedule, not just whether the job exists.
 4. Kubernetes: node and workload health, and Flux sources and reconciliations that are failing, suspended or behind `main`.
-5. Pending updates, without installing: check everything in the repository's inventory, including software outside the main package manager and sleeping hosts (wake them). Compare what is running with the latest upstream release, as updaters and Renovate can lag, and search shell and session history for manual installs the inventory misses. List each as installed → available, or say there are none, and name anything not checked.
+5. Pending updates, without installing: check everything in the pending-updates inventory in `homelab/AGENTS.md`, including software outside the main package manager and sleeping hosts (wake them). Compare what is running with the latest upstream release, as updaters and Renovate can lag, and search shell and session history for manual installs the inventory misses. In their own "Updates" section, list each as installed → available, or say there are none, and name anything not checked.
 6. Requested updates: read release notes for migrations and restarts first.
 
 ## Systems Fix & Verify
