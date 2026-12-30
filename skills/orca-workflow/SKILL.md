@@ -30,13 +30,12 @@ these conventions win.
   `new-top-level`; never use raw `git worktree add`.
 - Run the agent that does the work inside that worktree; never edit it from
   elsewhere.
-- Launch agents with `--surface terminal`. For supervised workers:
-  - **Local:** where `worker-start --agent` forces chat, create a terminal agent
-    without `--prompt`, setting `--model` and `--effort` at launch, and pass
-    `--terminal <handle>`.
+- Launch agents as chats with `--surface chat`. For supervised workers:
+  - `worker-start` has no `--surface`: pass `--agent <id>`, never the handle of
+    an agent started in a terminal, and check the receipt says chat.
   - **Remote (`worker-start --on <server>`):** create the worktree without
-    `--agent`, then pass `--worktree <selector> --agent <id>`. `--on` rejects
-    `--terminal` and follows that host's terminal preference.
+    `--agent`, then pass `--worktree <selector> --agent <id>`. It follows that
+    host's Chat | CLI preference.
 
 ## Workers
 
