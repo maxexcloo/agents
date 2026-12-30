@@ -10,5 +10,13 @@ Use `orca-workflow` for workspace, naming and session-history conventions. Stay 
 4. For unfinished work, recover its scope, decisions and authorised next steps from GitHub Issues (including `maxexcloo/ops`), Git, PRs and session history. Find the workspaces and agents linked to a PR or issue with `orca reference find <url>`. Coordinate with an active owner rather than taking over; resume verified unowned work with an agent opened in its worktree and verify its delivery.
 5. Return safe checkouts to `main`, pull, push verified local commits on `main` and prune stale refs.
 6. Update or close issues and PRs resolved by merged work. Check that merged apply or deploy steps have run with `chezmoi status` and, in repositories that have one, a read-only OpenTofu plan (`mise run plan`); report drift.
+7. Follow up on the host, skipping tools that are not installed:
+   - Prune package caches: `brew cleanup --scrub --prune=all`, `mise prune --tools --yes`, `mise cache clear` and `uv cache prune`.
+   - Run `docker system prune -a -f`, never with `--volumes`.
+   - Delete agent temp folders under `/tmp` that are over a day old and that no process has open (`lsof +D`).
+   - Delete empty folders under `~/.local/share/orca/workspaces`.
+   - On the Mac, erase shut-down iOS simulators' data when `~/Library/Developer/CoreSimulator/Devices` exceeds 1 GB.
+   - List `~/Scratch` entries with their size and linked issue; delete only those whose issue is closed.
+   - List my GitHub forks and the issue that keeps each; propose retiring those whose upstream work has landed.
 
 Verify the final state and report removals, work finished, drift and anything held, with its owner or blocker.
