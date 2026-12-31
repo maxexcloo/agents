@@ -2,7 +2,7 @@
 
 Scope: the vaults the signed-in account can reach. Audit first, then propose renames, merges and removals with their consumers and wait for approval before changing items. Keep secret values out of context.
 
-Check open issues in the owning repository and `maxexcloo/ops` first. Lead with broken or risky findings, with evidence and impact, and keep applied fixes distinct from suggestions. Skip stylistic nitpicks, but report naming drift; "Nothing needs changing" is a good result.
+Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, separate fixes from suggestions, report naming drift, skip nitpicks ("Nothing needs changing" is good).
 
 ## Discover
 

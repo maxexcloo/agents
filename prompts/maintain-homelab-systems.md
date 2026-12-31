@@ -2,7 +2,7 @@
 
 Scope: the current homelab checkout or `~/Projects/homelab`, then the connected UniFi controller (confirm the site and check repository-managed settings against that checkout).
 
-Check open issues in the owning repository and `maxexcloo/ops` first. Lead with broken or risky findings, with evidence and impact, and keep applied fixes distinct from suggestions. Skip stylistic nitpicks, but report UniFi naming drift; "Nothing needs changing" is a good result.
+Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, separate fixes from suggestions, report UniFi naming drift, skip nitpicks ("Nothing needs changing" is good).
 
 ## Systems Inventory
 
