@@ -30,7 +30,7 @@ Judge against this home's own policy (discovered from the system), never another
 ## Changes & Verification
 
 - Fetch current config and use the tool's conflict check where supported; registry edits have none, so save the inverse and edit narrowly.
-- Before deleting or renaming, trace internal consumers (including area sensor registry settings, scenes, helpers and dashboards) and consider external consumers (voice, manual use, history).
+- Before deleting or renaming, list each item for approval and trace internal consumers (including area sensor registry settings, scenes, helpers and dashboards) and consider external consumers (voice, manual use, history).
 - Treat any display-name change that can regenerate entity IDs as a rename and read back the ID. Confirm tools can update every consumer before renaming; note that a rename briefly marks the entity unavailable and can fire loose state triggers.
 - Read back saved changes, search consumers for old entity-bounded references and exercise affected scenarios through their real triggers (manual action runs and config checks do not test triggers or timing). Metadata-only edits need no restart.
 - Confirm no new Repairs or unintended voice exposure changes appeared.

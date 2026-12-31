@@ -15,21 +15,20 @@
 
 - Start with **Done**, **Waiting** or **Blocked**; never plain Done with
   checks skipped.
-- Concisely give outcomes, then what was checked and not exercised.
+- Concisely give outcomes, then what was and was not checked.
 - End every reply with a **Next Steps** section covering all open items, actions
   and information needed to move forward; say so when nothing remains.
 - Put questions and choices there, numbered (1, 2) with lettered options (a, b),
-  recommendation first, so the user can reply `1a, 2b`.
-- For site or app work on the Mac, leave one local preview running and give its
-  URL; on Mercury run no previews.
+  each on its own line, recommendation first, for replies like `1a, 2b`.
+- For site or app work on the Mac, leave one preview running and give its URL.
 - Finish authorised work without asking again; batch material questions.
 - Write web links as bare `http(s)` URLs.
 - Use Australian English, Sydney time and Title Case with `&` for headings.
-- Give commands to paste on one line, without wrapping or backslashes.
+- Give commands to paste on one line, without backslashes.
 
 ## Git & Files
 
-- Track open work in the owning repository's GitHub Issues.
+- Track open work in the owning repository's GitHub Issues, one per finding.
 - Use private `maxexcloo/ops` for security, personal and cross-repo items; never
   reference it in public PRs.
 - Commit as the user, without AI trailers.
@@ -42,15 +41,15 @@
 
 - Verify the real outcome once after the last edit, with `git diff --check` and
   focused local checks; report discrepancies.
-- Leave full suites, browser specs and builds to CI, above all on Mercury; ask before running local
-  models or heavy compute.
+- Leave full suites, browser specs and builds to CI. Run no builds, previews or
+  browsers on Mercury. Ask before running local models or heavy compute.
 - Use one `mktemp -d` folder per task and delete it before Done.
 - Reuse one app, server or browser session; stop yours except the preview.
 - Merge ordinary changes to `main` and run documented apply steps.
 - Pause for review before large, complex or live infrastructure changes.
 - Return checkouts to `main` after delivery.
-- Remove only branches and worktrees verified in their target pushed branch;
-  save uncommitted work and git-ignored files worth keeping first.
+- Before Done, remove your own worktrees and branches once verified in their
+  target pushed branch, saving uncommitted and useful git-ignored files.
 
 ## Orca & Delegation
 

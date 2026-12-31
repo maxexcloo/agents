@@ -23,7 +23,8 @@ these conventions win.
 - Keep every host's tree the same: main checkouts at the top level, with task
   workspaces and workers under their project's main checkout.
 - Use Title Case display names, set on each host when adding a project, with
-  `(Fork)` for forks. Title workspaces and agent tabs for their task.
+  `(Fork)` for forks. Title workspaces and agent tabs for their task,
+  starting an orchestrator's with `Orchestrator:`.
 - Except for trivial edits, give each task its own worktree, named for it and
   never reused. Create it with `orca worktree create --parent-worktree
   path:<main checkout>`, even where Orca's guides default to `--no-parent` or
@@ -41,8 +42,8 @@ these conventions win.
 ## Requests
 
 - File each user request as an issue in the owning repository before starting it,
-  including those sent while you are busy. Close it only when the result is live.
-  Keep unfinished state there too.
+  including those sent while you are busy. When it must wait, say so
+  with its issue number. Close it only when the result is live.
 
 ## Workers
 
