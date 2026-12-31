@@ -23,7 +23,8 @@ these conventions win.
 - Keep every host's tree the same: main checkouts at the top level, with task
   workspaces and workers under their project's main checkout.
 - Use Title Case display names, set on each host when adding a project, with
-  `(Fork)` for forks. Title workspaces and agent tabs for their task.
+  `(Fork)` for forks. Title workspaces and agent tabs for their task,
+  starting an orchestrator's with `Orchestrator:`.
 - Except for trivial edits, give each task its own worktree, named for it and
   never reused. Create it with `orca worktree create --parent-worktree
   path:<main checkout>`, even where Orca's guides default to `--no-parent` or
@@ -38,16 +39,30 @@ these conventions win.
     `--agent`, then pass `--worktree <selector> --agent <id>`. It follows that
     host's Chat | CLI preference.
 
+## Requests
+
+- File each user request as an issue in the owning repository before starting it,
+  including those sent while you are busy. When it must wait, say so
+  with its issue number. Close it only when the result is live.
+
 ## Workers
 
-- Give each worker one outcome and a self-contained brief. Batch related small
-  asks, run tasks that touch the same files or migrations one after another and
-  send follow-ups to the worker that did the task.
-- Run at most 4 workers per orchestrator, counting each until its work is merged
-  or parked in an issue and its worktree is gone. Merge, close and clean up each
-  finished worker before starting another.
-- Keep waiting asks and unfinished state in GitHub Issues so a fresh session can
-  take over.
+- Run at most 4 workers per project and 8 per host across all orchestrators,
+  counting each until its work is merged or parked in an issue and its worktree
+  is gone. "Go faster" fills free places; only a new number from the user raises
+  a limit.
+- At 6 open PRs in a project, start nothing new: fix, review, merge and clean up.
+- Open PRs as drafts, mark them ready once after review fixes and set only the
+  next one or two to merge automatically.
+- Give each worker one outcome and a self-contained brief. Batch small asks, run
+  tasks that touch the same files in turn and send follow-ups to the same worker.
+
+## Handovers
+
+- Claude orchestrates; other agents review or do tasks. Change orchestrator only
+  when its session is failing or the user asks.
+- First check the issues against the user's messages in the raw session record,
+  then stop: never leave two orchestrators.
 
 ## Peers & Questions
 
