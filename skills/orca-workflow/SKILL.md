@@ -10,6 +10,9 @@ these conventions win.
 
 ## Roles
 
+- Own only the repository you opened in; never act as a multi-project
+  catch-all. Route other-repo asks to that repo's running orchestrator or a new
+  issue or workspace without picking them up yourself.
 - As orchestrator, plan, investigate, answer questions, review, merge, release
   and run apply steps yourself.
 - Check `orca worktree ps` on both hosts before starting workers. If another
@@ -39,19 +42,21 @@ these conventions win.
 
 ## Requests
 
-- File each user request as an issue in the owning repository before starting it,
-  including those sent while you are busy. When it must wait, say so
-  with its issue number. Close it only when the result is live.
+- File each user request—and any deferred host sync or apply step—as an issue
+  in the owning repository before starting or pausing, including asks sent
+  while you are busy. When it must wait, say so with its issue number. Close it
+  only when the result is live.
 
 ## Workers
 
-- Run at most 4 workers per project and 8 per host across all orchestrators,
-  counting each until its work is merged or parked in an issue and its worktree
-  is gone. "Go faster" fills free places; only a new number from the user raises
-  a limit.
-- At 6 open PRs in a project, start nothing new: fix, review, merge and clean up.
-- Open PRs as drafts, mark them ready once after review fixes and set only the
-  next one or two to merge automatically.
+- Run at most 3 active workers on Mercury across all orchestrators, counting
+  each until its work is merged or parked in an issue and its worktree is gone.
+  "Go faster" fills free places; only a new number from the user raises the
+  limit.
+- At 3 open PRs in a repo, start nothing new and do not stack parked local
+  branches: fix, review, merge and clean up first.
+- Open PRs as drafts, mark them ready once after review fixes and auto-merge
+  only the next one or two.
 - Give each worker one outcome and a self-contained brief. Batch small asks, run
   tasks that touch the same files in turn and send follow-ups to the same worker.
 
