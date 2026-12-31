@@ -2,6 +2,8 @@
 
 Scope: this repo if launched inside one, otherwise every Git repo directly under `~/Projects` on this host only (counted once across worktrees).
 
+Resolve `owner/repo` and the host from each checkout's Git remote, never assuming `maxexcloo` or GitHub, so repos such as `excloo/signtools-builder`, `noot-yun-tip/espkvm` and Codeberg `radiance` are covered.
+
 For a single repo—or tiny/static repos with no open issues, PRs or CI failures—do the pass directly (for clean tiny/static repos, check content and links quickly and stop; do not add boilerplate README sections or churn working files). For larger repos in a `~/Projects` pass, use `orchestration` to dispatch supervised Orca workers with the exact repo path, `~/.agents/prompts/maintain-standardise-repos.md` and `tooling-standards` in a self-contained brief (no sub-reviewers).
 
 Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, separate fixes from suggestions, align with global `AGENTS.md`, `tooling-standards` and siblings without needless churn, and skip absent tooling ("Nothing needs changing" is good).
