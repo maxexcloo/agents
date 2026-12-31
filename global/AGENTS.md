@@ -20,7 +20,8 @@
   and information needed to move forward; say so when nothing remains.
 - Put questions and choices there, numbered (1, 2) with lettered options (a, b),
   recommendation first, so the user can reply `1a, 2b`.
-- For site or app work, leave one local preview running and give its URL.
+- For site or app work on the Mac, leave one local preview running and give its
+  URL; on Mercury run no previews.
 - Finish authorised work without asking again; batch material questions.
 - Write web links as bare `http(s)` URLs.
 - Use Australian English, Sydney time and Title Case with `&` for headings.
@@ -41,7 +42,7 @@
 
 - Verify the real outcome once after the last edit, with `git diff --check` and
   focused local checks; report discrepancies.
-- Leave full suites, browser specs and builds to CI; ask before running local
+- Leave full suites, browser specs and builds to CI, above all on Mercury; ask before running local
   models or heavy compute.
 - Use one `mktemp -d` folder per task and delete it before Done.
 - Reuse one app, server or browser session; stop yours except the preview.
