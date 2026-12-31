@@ -13,7 +13,7 @@ Use `orca-workflow` for workspace, naming and session-history conventions. Stay 
 7. Tidy the system, the one step that reaches outside the repos above. Skip it when scoped to a single repository, and skip tools that are not installed:
    - Prune package caches: `mise prune --tools --yes`, `mise cache clear` and `uv cache prune`.
    - Run `docker system prune -a -f`, never with `--volumes`.
-   - Delete agent temp folders under `/tmp` that are over three days old, that no process has open (`lsof +D`) and that no live session's brief or handover points to.
+   - Delete agent temp folders under `/tmp` that no process has open (`lsof +D`) and that no live session's brief or handover points to.
    - Delete empty folders under `~/.local/share/orca/workspaces`.
    - On the Mac, erase shut-down iOS simulators' data when `~/Library/Developer/CoreSimulator/Devices` exceeds 1 GB.
    - List `~/Scratch` entries with their size and linked issue; delete only those whose issue is closed.
