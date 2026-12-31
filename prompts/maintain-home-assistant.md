@@ -2,7 +2,7 @@
 
 Confirm the configuration owner of the connected Home Assistant instance first. Read `skill://home-assistant-best-practices/SKILL.md` from the Home Assistant MCP server first (it covers native triggers/helpers, templates, automation modes, `device_id`, backups and the generic rename workflow).
 
-Check open issues in the owning repository and `maxexcloo/ops` first. Lead with broken or risky findings, with evidence and impact, and keep applied fixes distinct from suggestions. Skip stylistic nitpicks, but report naming and visibility drift; "Nothing needs changing" is a good result.
+Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, separate fixes from suggestions, report naming and visibility drift, skip nitpicks ("Nothing needs changing" is good).
 
 ## Inventory & Tools
 
