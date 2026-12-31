@@ -19,6 +19,8 @@ Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, sepa
 - Gateway client keys: `virtual-key-<consumer>`; admin keys: `master-key` (in the gateway's item).
 - Keep descriptive names for application, database and sign-in secrets.
 - Use Login items so standard fields (username, password, website) sit above alphabetically sorted custom sections and peer fields. Group custom fields by purpose (OAuth/OIDC under `Authentication`), remove empty groups and preserve standard fields/URLs/labels/primary flags.
+- Populate and correct service URLs from the owning inventory, following the `tooling-standards` address rules.
+- Review unnecessary custom fields without removing required generated metadata.
 
 ## Reconcile & Verify
 
