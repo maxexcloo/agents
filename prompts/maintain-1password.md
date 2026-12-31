@@ -7,17 +7,18 @@ Check owning-repo and `maxexcloo/ops` issues first; lead with proven risks, sepa
 ## Discover
 
 - Use metadata only; check item-detail response schemas before reading them so credentials stay out of context.
-- Separate repository-generated fields (fix at source) from manual credentials.
+- Separate repository-generated items (`Homelab`, `Kubelab SYD`) from non-interactive machine access (`Automation`) and manual credentials or service-account and API-key owner records (`Ops`). Fix repository-generated fields at source.
 - Trace consumers across apps, deployments, CI and shared accounts—consumers reference titles and field labels, so renames update every reference together.
 - Compare suspected duplicates by metadata, history and consumers, and name the one to keep before proposing a merge or removal.
 
 ## Naming
 
-- Reference items by title, never generated ID. Where a title cannot be expressed (such as a colon in an `op://` reference), use the ID with a comment naming the title.
+- Title items `<Kind>: <Subject>` (such as `App: <name>`, `Platform: <name>`, `GitHub: <name>`) without repeating the vault or cluster scope in titles or tags.
+- Reference items by title where supported; use the item ID with a comment naming the title where `op://` rejects `:` or where titles may change (such as Fnox).
 - Upstream API keys: `provider-<provider>[-<number>]-api-key`; access tokens: `provider-<provider>[-<number>]-<token-type>-token` (in the consuming app's item).
 - Gateway client keys: `virtual-key-<consumer>`; admin keys: `master-key` (in the gateway's item).
 - Keep descriptive names for application, database and sign-in secrets.
-- Group custom fields by purpose (OAuth/OIDC under `Authentication`), remove empty groups, preserve standard fields/URLs/labels/primary flags and do not repeat the vault scope in titles or tags.
+- Use Login items so standard fields (username, password, website) sit above sorted custom sections. Group custom fields by purpose (OAuth/OIDC under `Authentication`), remove empty groups and preserve standard fields/URLs/labels/primary flags.
 
 ## Reconcile & Verify
 

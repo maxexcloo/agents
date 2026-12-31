@@ -55,8 +55,8 @@
 
 - Work on Mercury, or the Mac only when needed or Mercury is unavailable; push
   branches early.
-- Keep one orchestrator per project, in its main checkout: it makes trivial
-  edits directly and gives other work to workers in worktrees.
+- Keep one orchestrator per project, in its main checkout, for that repo only:
+  trivial edits directly, other work to workers.
 - Dispatched workers, task-worktree agents, automations and quick commands
   (unless their prompt authorises worker dispatch) do their own task; workers
   never start workers.
